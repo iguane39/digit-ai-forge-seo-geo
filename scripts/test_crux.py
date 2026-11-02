@@ -1,4 +1,4 @@
-"""Preuve a double sens de crux.py (TF-0105, noeud 31).
+"""Preuve a double sens de crux.py (TF-0105, noeud 32).
 
 Aucun appel reseau, aucune cle API : `interpreter_reponse()` est une fonction
 PURE testee sur des reponses CrUX en boite -- la forme reelle documentee par
@@ -96,7 +96,7 @@ def main() -> int:
 
     # --- TF-0273 : un « non mesure » laisse une TRACE, comme agents_ia.py -------
     # Sans cle, le script sortait en 1 sans rien ecrire : l'etude ne gardait aucune
-    # preuve datee que le noeud 31 n'avait pas ete mesure. Aucun reseau ici : sans
+    # preuve datee que le noeud 32 n'avait pas ete mesure. Aucun reseau ici : sans
     # cle, main() n'appelle jamais l'API.
     with tempfile.TemporaryDirectory() as tmp:
         projet = Path(tmp)
@@ -123,7 +123,7 @@ def main() -> int:
         ok_vocabulaire = (
             trace.get("mesurable") is False
             and trace.get("verdict") == "non-mesurable"
-            and trace.get("noeuds_concernes") == [31]
+            and trace.get("noeuds_concernes") == [32]
             and str(trace.get("motif", "")).startswith("Non mesurable en l'état —")
         )
         print(f"  [{'OK  ' if ok_vocabulaire else 'ECHEC'}] VERT  meme vocabulaire "
@@ -145,7 +145,7 @@ def main() -> int:
             echecs.append("sortie 1 conservee sans cle")
 
         # ROUGE : la trace ne doit JAMAIS passer pour un releve exploitable, sinon le
-        # noeud 31 se jugerait sur du vide -- exactement le defaut que TF-0264 a ferme.
+        # noeud 32 se jugerait sur du vide -- exactement le defaut que TF-0264 a ferme.
         dispo, resume = terrain_disponible(projet / "seo")
         ok_pas_exploitable = dispo is False and "non mesuré" in resume
         print(f"  [{'OK  ' if ok_pas_exploitable else 'ECHEC'}] ROUGE la trace n'est pas "

@@ -1,7 +1,7 @@
-"""Ventilation du trafic par agent IA nomme, pour les noeuds 29 et 58 (TF-0105).
+"""Ventilation du trafic par agent IA nomme, pour les noeuds 30 et 59 (TF-0105).
 
-Les deux noeuds citent le trafic des agents IA sans l'outiller : le 29 (Logs
-Serveur) reste `NM` faute d'analyse des logs, le 58 (Acces & Directives IA) ne
+Les deux noeuds citent le trafic des agents IA sans l'outiller : le 30 (Logs
+Serveur) reste `NM` faute d'analyse des logs, le 59 (Acces & Directives IA) ne
 verifie que `robots.txt`/`llms.txt` sans jamais confronter au trafic REEL --
 un agent AUTORISE par `robots.txt` peut rester bloque en amont par un WAF/CDN,
 et rien ne le montrerait. Ce script lit des logs serveur au format Combined
@@ -43,7 +43,7 @@ SEUIL_BLOCAGE = 0.5  # heuristique, pas un seuil du referentiel : signale, ne co
 
 # Noeuds que ce script instrumente, et donc qu'il laisse non mesures quand il ne
 # peut pas mesurer.
-NOEUDS = [29, 58]
+NOEUDS = [30, 59]
 
 # TF-0260 -- l'acces aux journaux serveur est l'EXCEPTION, pas la regle :
 # hebergement mutualise, CDN sans export, client non administrateur. Le script
@@ -65,7 +65,7 @@ COMMENT_L_OBTENIR = [
     "l'usage, 25 Go par mois inclus (page lue le 29/10/2026, referentiel/cloudflare.json) ; "
     "à défaut, l'origine ne voit que le trafic non servi par le cache et sous-compte les agents IA.",
     "Aucun export possible — le volet « trafic réel des agents IA » reste non "
-    "mesurable, et le nœud 58 se juge alors sur robots.txt et llms.txt SEULS : "
+    "mesurable, et le nœud 59 se juge alors sur robots.txt et llms.txt SEULS : "
     "un agent autorisé par robots.txt peut rester bloqué par un WAF/CDN sans que "
     "rien ne le montre. C'est une limite déclarée du livrable, pas un oubli.",
 ]
@@ -198,7 +198,7 @@ def ventiler(fichiers: list[Path], catalogue: list[dict]) -> dict:
 
 def main() -> int:
     p = argparse.ArgumentParser(
-        description="Ventile les hits de logs serveur par agent IA nomme (noeuds 29/58)."
+        description="Ventile les hits de logs serveur par agent IA nomme (noeuds 30/59)."
     )
     p.add_argument("--projet", required=True, help="chemin du projet audite")
     p.add_argument(
@@ -283,7 +283,7 @@ def main() -> int:
             "note_blocage": (
                 f"heuristique : plus de {int(SEUIL_BLOCAGE * 100)} % de reponses hors "
                 "2xx/3xx sur l'agent -- a verifier a la main, pas une conclusion "
-                "automatique (nœud 58)."
+                "automatique (nœud 59)."
             ),
         },
         "par_agent": resultat["par_agent"],

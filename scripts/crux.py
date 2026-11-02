@@ -1,6 +1,6 @@
-"""Etape 1 bis : collecte des metriques de terrain (CrUX) pour le noeud 31 (TF-0105).
+"""Etape 1 bis : collecte des metriques de terrain (CrUX) pour le noeud 32 (TF-0105).
 
-Le noeud 31 (Performance) demande des « donnees de terrain publiques (CrUX /
+Le noeud 32 (Performance) demande des « donnees de terrain publiques (CrUX /
 PageSpeed Insights) » mais rien ne les collectait : chaque auditeur relevait a
 la main dans l'interface PageSpeed Insights, sans trace ni reproductibilite
 d'un audit a l'autre. Ce script appelle directement l'API CrUX (Chrome UX
@@ -13,7 +13,7 @@ codee en dur, jamais lue depuis un `.env` par ce script : elle se fournit en
 argument (`--cle`) ou variable d'environnement `CRUX_API_KEY`, deposee par
 qui l'utilise.
 
-Le referentiel (grille-noeuds.md, noeud 31, garde-fou 4) est explicite : « le
+Le referentiel (grille-noeuds.md, noeud 32, garde-fou 4) est explicite : « le
 jeu de metriques et leurs seuils changent, verifier avant de conclure ». Ce
 script ne code donc AUCUN seuil numerique (2,5 s, 0,1, 200 ms...) : il relaie
 la repartition bon / a ameliorer / mauvais telle que l'API CrUX la classe
@@ -52,12 +52,12 @@ MOTIF_SOURCE_TERRAIN = "crux"
 
 # Noeud que ce script instrumente, et donc qu'il laisse non mesure quand il ne peut
 # pas mesurer (meme convention qu'agents_ia.py, TF-0260).
-NOEUDS = [31]
+NOEUDS = [32]
 
 # TF-0273 -- symetrie avec agents_ia.py : un « non mesure » de terrain laisse une
 # TRACE, au meme endroit que la sortie mesuree et au meme vocabulaire. Sans cle, le
 # script sortait en 1 sans rien ecrire : l'etude ne gardait aucune preuve datee que
-# le noeud 31 n'avait pas ete mesure, et un run suivant ne pouvait pas distinguer
+# le noeud 32 n'avait pas ete mesure, et un run suivant ne pouvait pas distinguer
 # « jamais tente » de « tente sans la donnee requise ».
 DONNEE_MANQUANTE = (
     "clé API CrUX (gratuite, sans facturation) — fournie par `--cle` ou la variable "
@@ -83,7 +83,7 @@ COMMENT_L_OBTENIR = [
     "https://developer.chrome.com/docs/crux/api#getting_an_api_key",
     "Clé obtenue — la passer par `--cle` ou la variable CRUX_API_KEY, et relancer "
     "ce script (ajouter `--origine` sur un site à faible trafic par page).",
-    "Aucune clé obtenable — le nœud 31 (Performance) reste NON MESURÉ : aucune "
+    "Aucune clé obtenable — le nœud 32 (Performance) reste NON MESURÉ : aucune "
     "mesure de laboratoire ne s'y substitue (le 15/08, 21 ms de médiane serveur "
     "ont valu « conforme » quand le terrain donnait 1 162 ms de TTFB p75). C'est "
     "une limite déclarée du livrable, pas un oubli.",
@@ -99,7 +99,7 @@ def verdict_non_mesurable(motif_source: str, aujourdhui: str, cible: str, mode: 
     `metriques` fait que terrain_disponible() ne prend JAMAIS cette trace pour un
     releve exploitable. « Pas de donnees de terrain publiees » (404, un resultat
     mesure) et « personne n'a interroge l'API » (ici) sont deux constats
-    differents : les confondre ferait juger le noeud 31 sur du vide.
+    differents : les confondre ferait juger le noeud 32 sur du vide.
     """
     return {
         "collecte": {
@@ -134,7 +134,7 @@ def verdict_non_mesurable(motif_source: str, aujourdhui: str, cible: str, mode: 
 def noeud_exige_terrain(source_requise: str | None) -> bool:
     """Ce noeud se juge-t-il sur des donnees de TERRAIN (CrUX) ?
 
-    TF-0264 -- le noeud 31 (Performance) demande « données de terrain publiques
+    TF-0264 -- le noeud 32 (Performance) demande « données de terrain publiques
     (CrUX / PageSpeed Insights) ». Sans cle, le run se rabattait sur ce qu'il
     avait -- un temps de reponse serveur mesure en laboratoire -- et rendait
     « conforme » sur la mauvaise grandeur. Laboratoire et terrain divergeaient
@@ -227,7 +227,7 @@ def nom_fichier(cible: str) -> str:
 
 def main() -> int:
     p = argparse.ArgumentParser(
-        description="Collecte les metriques de terrain CrUX pour le noeud 31 (Performance)."
+        description="Collecte les metriques de terrain CrUX pour le noeud 32 (Performance)."
     )
     p.add_argument("--projet", required=True, help="chemin du projet audite")
     p.add_argument("--url", required=True, help="URL ou origine a interroger")
@@ -299,7 +299,7 @@ def main() -> int:
             ),
             "limite": (
                 "Répartition bonne/à améliorer/mauvaise CLASSÉE PAR L'API elle-même — "
-                "aucun seuil numérique recopié ici. Le référentiel (nœud 31, garde-fou "
+                "aucun seuil numérique recopié ici. Le référentiel (nœud 32, garde-fou "
                 "4) demande de vérifier au run le jeu de métriques CWV en vigueur : il "
                 "change."
             ),

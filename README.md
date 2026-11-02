@@ -31,7 +31,7 @@ sur une grille stable, comparable et versionnée.
 | **Valider forge et mission** | vérifier mécaniquement l'intégrité de la forge et d'une mission | `python scripts\validate.py [--mission <chemin>]` | prouvé (production) |
 | **Rapport HTML vérifié** | recevoir un rapport d'audit autonome et contrôlé avant remise | `python scripts\rapport_html.py --verifier` | prouvé (production) |
 | **Runs de suivi récurrents** | suivre l'évolution SEO d'un site entre deux audits | `méthode documentée (récurrence post-MEP)` | déclaré (experimental) |
-| **Instrumentation de crawl avancée** | mesurer aussi les sites JS, le balisage, les CWV terrain (clé CrUX gratuite requise — sinon nœud 31 non mesuré) et les crawlers IA (journaux serveur requis, accès souvent exceptionnel — sinon verdict non mesurable motivé, nœud 58 jugé sur robots.txt/llms.txt seuls) | `python scripts\{crawler.py --rendu-js, crux.py, agents_ia.py}` | prouvé (experimental) |
+| **Instrumentation de crawl avancée** | mesurer aussi les sites JS, le balisage, les CWV terrain (clé CrUX gratuite requise — sinon nœud 32 non mesuré) et les crawlers IA (journaux serveur requis, accès souvent exceptionnel — sinon verdict non mesurable motivé, nœud 59 jugé sur robots.txt/llms.txt seuls) | `python scripts\{crawler.py --rendu-js, crux.py, agents_ia.py}` | prouvé (experimental) |
 | **Scorer et écrire le CSV d'actions** | transformer les actions rédigées de la mission en CSV scoré, trié et contrôlé | `python scripts\scorer_actions.py --mission <chemin>` | prouvé (experimental) |
 | **Migrer une étude vers la grille courante** | restituer une étude auditée sur une grille antérieure, sans figer la forge ni inventer de verdict | `python scripts\migrer_mission.py --projet <chemin> [--verifier]` | prouvé (production) |
 
@@ -67,15 +67,15 @@ python c:/dev/digit-ai-forge-seo-geo/scripts/crawler.py --projet . --url https:/
 #    contextuel) NE SONT PAS ÉCRITS : un refus motivé les remplace, qui dit la
 #    relance exacte. --jusqu-a-epuisement vide la file sous une borne dure.
 
-# 3 bis. (optionnel, noeud 31) donnees de terrain CrUX -- gratuit, cle API requise
+# 3 bis. (optionnel, noeud 32) donnees de terrain CrUX -- gratuit, cle API requise
 CRUX_API_KEY=... python c:/dev/digit-ai-forge-seo-geo/scripts/crux.py --projet . --url https://acme.fr
 #    cle gratuite (aucune facturation) : https://developer.chrome.com/docs/crux/api
 #    sans cle, le refus reste un refus (sortie 1 — la cle s'obtient en deux commandes),
 #    mais il ECRIT desormais sa trace horodatée « non mesurable » dans
 #    seo/donnees/performance/, au même endroit et au même vocabulaire que la sortie
-#    mesurée : une absence de mesure du nœud 31 laisse une preuve datée (TF-0273).
+#    mesurée : une absence de mesure du nœud 32 laisse une preuve datée (TF-0273).
 
-# 3 ter. (noeuds 29/58) ventilation par agent IA nommé
+# 3 ter. (noeuds 30/59) ventilation par agent IA nommé
 python c:/dev/digit-ai-forge-seo-geo/scripts/agents_ia.py --projet . --logs seo/donnees/logs/access.log
 #    catalogue daté des agents (GPTBot, ClaudeBot, PerplexityBot…) dans referentiel/agents-ia.json
 #    --logs est OPTIONNEL : sans lui — le cas normal, l'accès aux journaux étant
@@ -179,7 +179,7 @@ forge-seo/
 │   ├── cadrage.template.md      formulaire d'entrée détaillé
 │   ├── snapshot.schema.json     contrat de l'état persistant, appliqué
 │   ├── correspondances-grille.json  évolutions de la grille, ancien id → nouvel id
-│   ├── agents-ia.json           catalogue daté des agents IA nommés (noeuds 29/58)
+│   ├── agents-ia.json           catalogue daté des agents IA nommés (noeuds 30/59)
 │   └── cloudflare.json          réglages Cloudflare datés (robots d'IA, indexation) et syntaxe des redirections
 ├── seo/                 arborescence canonique générée depuis referentiel/ — lecture seule
 ├── scripts/             grille · gabarits · scaffold · new_mission · validate
@@ -222,7 +222,7 @@ il n'y a aucune liste à tenir à jour — et joue en plus les deux vérificatio
 cette convention (`validate.py`, `autotest.py`). Chaque script reste lançable seul, à
 l'identique : le runner n'est qu'un chef d'orchestre. Une vérification dont la sortie ne
 porte pas de compte « N/M » est déclarée **muette** et fait échouer la recette, plutôt que
-d'être comptée 0 en silence. État mesuré le 29/10/2026 : **16 vérifications, 378 cas**.
+d'être comptée 0 en silence. État mesuré le 02/11/2026 : **17 vérifications, 384 cas**.
 
 `python -m pytest scripts/` ne collecte **rien** et c'est normal : ces vérifications sont
 des scripts à `main()`, pas des fonctions `test_*` (pytest sort alors en 5, « no tests ran » —
@@ -355,7 +355,7 @@ cérémoniel.
    le taux de rattachement effectif est non nul sur un CSV non vide
 9. **verdicts de terrain adossés à des données de terrain** — aucun `conforme`,
    `partiel` ou `non-conforme` sur un nœud dont `source_requise` cite CrUX tant que
-   `seo/donnees/performance/` ne porte pas de relevé exploitable. Le 15/08, le nœud 31
+   `seo/donnees/performance/` ne porte pas de relevé exploitable. Le 15/08, le nœud 32
    a été déclaré conforme sur 21 ms de médiane serveur quand CrUX donnait 1 162 ms de
    TTFB p75 : une mesure de laboratoire ne se substitue pas au terrain, elles ne
    portent pas sur la même grandeur. `remplir_fiches.py` requalifie de lui-même le
