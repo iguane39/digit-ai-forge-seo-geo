@@ -18,6 +18,21 @@ sur une grille stable, comparable et versionnée.
 
 ---
 
+## Utilisation
+
+Cette forge ne se lance pas seule : la Factory la mobilise quand votre demande en a besoin.
+Ouvrez une session Claude Code dans le dossier de votre projet et collez cette phrase, la même
+pour tous les cas d'usage :
+
+```
+Utilise https://github.com/iguane39/digit-ai-factory pour ce projet
+```
+
+La Factory installe ce qui manque, cette forge comprise, puis vous demande ce que vous voulez
+obtenir. Détail : [README de la Factory](https://github.com/iguane39/digit-ai-factory#utiliser-la-factory--une-seule-phrase).
+La phrase n'enclenche aucun audit : il commence quand votre message suivant le demande, et ce
+message vaut mandat.
+
 ## Catalogue de services
 
 > Section proposée par la campagne « catalogues » du pilot (2026-08-13) — générée depuis
@@ -40,7 +55,7 @@ Le catalogue consolidé des dix forges vit chez le pilot :
 
 ## Invoquer forge-seo depuis un projet extérieur
 
-C'est l'usage principal : tu travailles dans `c:\dev\mon-client` (le dossier hôte), tu veux une étude SEO **du site de ce client**.
+Voie directe, sans la Factory : tu travailles dans `c:\dev\mon-client` (le dossier hôte), tu veux une étude SEO **du site de ce client**.
 
 **Rien ne se déclenche tout seul.** Il n'y a pas de skill, pas de mot-clé qui active
 l'audit sur une phrase. Un audit engage des heures de travail et un livrable facturé :
