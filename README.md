@@ -3,7 +3,7 @@
 Outil d'audit et de stratégie **SEO et GEO** — les deux périmètres de la visibilité :
 les moteurs de recherche classiques (SEO) et les moteurs génératifs qui citent ou
 reformulent (GEO — volet TRANSVERSAL de la grille : présence actuelle **et**
-construction d'entité, nœuds 53-58, dont la cohérence llms.txt ↔ sitemap et le contenu
+construction d'entité, nœuds 54-59, dont la cohérence llms.txt ↔ sitemap et le contenu
 pensé pour les LLM). Renommée `forge-seo` → `forge-seo-geo` le 19/08/2026 sur mandat
 humain, pour dire ce que la grille couvrait déjà ; l'ancien nom redirige sur GitHub.
 La forge porte **la méthode** — une grille de
