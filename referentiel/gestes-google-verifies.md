@@ -33,6 +33,10 @@ Toutes les pages ci-dessous ont été lues le **2026-10-19** par l'étude citée
 
 **Limite.** Que ces requêtes soient « moins concurrentielles » ou « faites par l'IA » n'est établi par aucune page lue : ne pas l'écrire sans mesure.
 
+**Export ouvert dans un tableur : des positions deviennent des dates (TF-2933, constat du 30/11/2026).** Sur l'export Search Console du 08/08/2026 d'un client, feuille « Requêtes », 92 positions sur 1 000 étaient des dates : « 3.1 » lu sous une locale française devient le 01/03/2026. Toute mesure sur ces positions les perd ou les fausse. Lire l'export en CSV brut ou par l'API, jamais une feuille déjà ouverte et enregistrée par un tableur ; une position typée en date se rejette et se compte dans le livrable (« 92 positions illisibles sur 1 000 »), elle ne se convertit pas.
+
+**Mesure des requêtes longues mal classées (nœuds 17 et 19).** Sur les lignes lisibles : nombre de requêtes de 5 mots ou plus, part de celles au-delà de la 10e place, et leurs impressions et clics rapportés au total. Mesure de référence du 30/11/2026, sur le même export : 397 requêtes de 5 mots ou plus sur 908 lisibles, dont 324 au-delà de la 10e place, pour 28 765 impressions sur 76 463 (38 %) et 49 clics.
+
 ## 2. Rapport « Generative AI performance » de la Search Console — nœuds 58 et 70
 
 **Ce que Google établit.** Le rapport donne les impressions, les pages, les pays, les appareils et les dates des apparitions du site dans les fonctions génératives de Google Search. Il ne donne ni clics ni positions. Annoncé le 2026-06-03, il est ouvert à tous les sites depuis le 2026-08-31. Selon le guide du 2026-07-10, la mesure de l'optimisation pour la recherche générative passe par ce rapport.
@@ -66,7 +70,7 @@ Toutes les pages ci-dessous ont été lues le **2026-10-19** par l'étude citée
 
 ## 5. Badge « sources préférées » — sous condition, nœud 55 proposé
 
-**Ce que Google établit.** La page du 2026-09-18 décrit un site « preferred » mis en avant dans Top Stories ; dans AI Mode et AI Overviews, il l'est pour les utilisateurs qui ont choisi ce site. Le périmètre est un domaine ou un sous-domaine. L'installation se fait par un bouton en deux lignes de HTML, ou par un lien profond. Le dispositif est facultatif.
+**Ce que Google établit.** La page du 2026-09-18 décrit un site « preferred » mis en avant dans Top Stories ; dans AI Mode et AI Overviews, il l'est pour les utilisateurs qui ont choisi ce site. Le périmètre est un domaine ou un sous-domaine. L'installation se fait par un bouton en 2 lignes de HTML, ou par un lien profond. Le dispositif est facultatif.
 
 **Ce que la page n'établit pas.** Discover n'y figure pas. Aucun passage n'énonce que le badge devienne un signal de classement global. Un livrable n'écrit ni l'un ni l'autre.
 
@@ -83,7 +87,7 @@ Le nœud 27 (Contenu Pensé Pour Les LLM) demande une réponse directe en tête 
 
 ## Revue prévue le 2026-11-19
 
-Relire les cinq pages primaires dont la date est portée plus haut : `preferred-sources` (2026-09-18), `ai-optimization-guide` (2026-07-10), `gen-ai-performance-reports` (2026-06-03), `searchanalytics/query` (2026-08-11) et l'aide du filtre regex (non datée). La revue s'ouvre si l'une des conditions suivantes est vraie :
+Relire les 5 pages primaires dont la date est portée plus haut : `preferred-sources` (2026-09-18), `ai-optimization-guide` (2026-07-10), `gen-ai-performance-reports` (2026-06-03), `searchanalytics/query` (2026-08-11) et l'aide du filtre regex (non datée). La revue s'ouvre si l'une des conditions suivantes est vraie :
 - une de ces pages porte une date différente de celle ci-dessus ;
 - une première étude de la forge a exécuté le filtre regex ou lu le rapport IA chez un client ;
 - deux études ont réclamé la même ligne dans la grille : l'option O3 de l'étude (modifier les lignes de la grille et migrer les études ouvertes) se rouvre alors.
