@@ -6,11 +6,12 @@
     "cible_litterale à true : aucune forme de référence n'est substituée dans la cible de ce véhicule ; une référence d'un autre véhicule y arrive telle quelle dans l'en-tête Location.",
     "Périssable (loi 4 de la Factory) : chaque entrée porte la page qui la fonde, la date que la page affiche (« Last updated ») et une citation verbatim de sa version Markdown officielle. Revérifier avant toute citation dans un livrable (garde-fou 4 de methode.md).",
     "Les nœuds sont cités par identifiant ET par chemin ; scripts/test_referentiel_cloudflare.py refuse une paire que le manifeste ne porte plus, pour qu'une évolution de grille ne réaffecte pas un réglage en silence.",
-    "Ce qui n'a pas été mesuré est écrit « non mesuré » : aucune zone réelle n'a été lue pour ce référentiel, seulement la documentation publique."
+    "Ce qui n'a pas été mesuré est écrit « non mesuré » : aucune zone réelle n'a été lue pour ce référentiel, seulement la documentation publique.",
+    "date_verification est la date de la dernière relecture. Une relecture partielle se déclare dans provenance et marque chaque entrée relue d'un champ lu_le (date de lecture) ; une entrée sans lu_le garde sa lecture du 2026-10-29."
   ],
-  "version": "1.0.0",
-  "date_verification": "2026-10-29",
-  "provenance": "40 pages lues le 2026-10-29 par curl -sL sur https://developers.cloudflare.com/<chemin>/index.md, version Markdown que chaque page déclare, toutes en HTTP 200, dont 24 citées ici ; index de départ https://developers.cloudflare.com/llms.txt et les index de quatre produits (AI Crawl Control, Bots, Rules, Web Analytics). Chaque citation a été comparée mot pour mot à sa page le jour même.",
+  "version": "1.1.0",
+  "date_verification": "2026-12-06",
+  "provenance": "40 pages lues le 2026-10-29 par curl -sL sur https://developers.cloudflare.com/<chemin>/index.md, version Markdown que chaque page déclare, toutes en HTTP 200, dont 24 citées ici ; index de départ https://developers.cloudflare.com/llms.txt et les index de quatre produits (AI Crawl Control, Bots, Rules, Web Analytics). Chaque citation a été comparée mot pour mot à sa page le jour même. Relecture partielle du 2026-12-06 (19:51, TF-2749, version 1.1.0) : 3 pages relues par curl -sL sur leur version Markdown, toutes en HTTP 200 (cache/concepts/default-cache-behavior, rules/page-rules, rules/reference/page-rules-migration) ; seules les entrées marquées lu_le l'ont été, les autres restent celles du 2026-10-29 et ne sont pas relues.",
   "codes_permanents": {
     "valeurs": [301, 308],
     "regle": "Tout autre code de redirection est traité comme non permanent : un moteur garde alors l'URL d'origine en index.",
@@ -62,7 +63,8 @@
       "id": "page-rules",
       "nom": "Page Rules, réglage Forwarding URL",
       "portee": "zone",
-      "statut": "hérité : Cloudflare recommande les produits Rules et annonce une migration automatique des Page Rules ; la même page la dit prévue « late 2025 or beyond » puis « during 2025 », son état au 29/10/2026 n'est pas mesuré.",
+      "statut": "hérité : Cloudflare décrit sa page des Page Rules comme « deprecated » et recommande les produits Rules pour toute règle neuve ; les règles existantes continuent de fonctionner, et le guide de migration (page du 27/11/2026, relue le 06/12/2026) ne donne aucune date de retrait. Forwarding URL se remplace par Single Redirects, Browser Cache TTL et Cache Level par Cache Rules : une règle neuve s'écrit en règle moderne.",
+      "historique": "Au 29/10/2026 le guide de migration annonçait une migration automatique des Page Rules, « planned for late 2025 or beyond » puis « during 2025 ». La page du 27/11/2026, relue le 06/12/2026, ne porte plus ces phrases (0 occurrence de « 2025 » dans sa version Markdown) : leurs deux citations sont retirées des sources de ce véhicule.",
       "joker": "*",
       "references": [
         {"motif": "\\$([1-9][0-9]?)", "porte": "joker", "sonde": true, "gabarit": "$%d"}
@@ -95,14 +97,38 @@
           "citation": "The URL to redirect the request to. Notes: ${num} refers to the position of ’\\*’ in the constraint value."
         },
         {
-          "page": "https://developers.cloudflare.com/rules/reference/page-rules-migration/",
-          "date_affichee": "2026-04-16",
-          "citation": "To make the transition seamless, Cloudflare will handle the migration of your existing Page Rules automatically. This process is planned for late 2025 or beyond, with no action required on your part."
+          "page": "https://developers.cloudflare.com/rules/page-rules/",
+          "date_affichee": "2026-08-14",
+          "lu_le": "2026-12-06",
+          "emplacement": "description de la page (métadonnée)",
+          "citation": "Trigger actions based on URL patterns with Page Rules (deprecated)."
         },
         {
           "page": "https://developers.cloudflare.com/rules/reference/page-rules-migration/",
-          "date_affichee": "2026-04-16",
-          "citation": "All other Page Rules settings will be migrated during 2025."
+          "date_affichee": "2026-11-27",
+          "lu_le": "2026-12-06",
+          "citation": "Your existing Page Rules continue to work, and no action is required on your part."
+        },
+        {
+          "page": "https://developers.cloudflare.com/rules/reference/page-rules-migration/",
+          "date_affichee": "2026-11-27",
+          "lu_le": "2026-12-06",
+          "emplacement": "tableau de correspondance des réglages",
+          "citation": "| Forwarding URL | Redirect Rules (Single Redirects) | [Migrate Forwarding URL](#migrate-forwarding-url) |"
+        },
+        {
+          "page": "https://developers.cloudflare.com/rules/reference/page-rules-migration/",
+          "date_affichee": "2026-11-27",
+          "lu_le": "2026-12-06",
+          "emplacement": "tableau de correspondance des réglages",
+          "citation": "| Browser Cache TTL | Cache Rules | [Migrate Browser Cache TTL](#migrate-browser-cache-ttl) |"
+        },
+        {
+          "page": "https://developers.cloudflare.com/rules/reference/page-rules-migration/",
+          "date_affichee": "2026-11-27",
+          "lu_le": "2026-12-06",
+          "emplacement": "tableau de correspondance des réglages",
+          "citation": "| Cache Level | Cache Rules | [Migrate Cache Level](#migrate-cache-level-cache-everything) |"
         }
       ]
     },
@@ -139,8 +165,9 @@
         },
         {
           "page": "https://developers.cloudflare.com/rules/reference/page-rules-migration/",
-          "date_affichee": "2026-04-16",
-          "citation": "**Target URL**: `https://example.com/${1}`"
+          "date_affichee": "2026-11-27",
+          "lu_le": "2026-12-06",
+          "citation": "To redirect only HTTPS requests, use the request URL `https://www.example.com/*` and the target URL `https://example.com/${1}` instead."
         },
         {
           "page": "https://developers.cloudflare.com/rules/url-forwarding/single-redirects/settings/",
@@ -475,6 +502,44 @@
           "page": "https://developers.cloudflare.com/cache/advanced-configuration/crawler-hints/",
           "date_affichee": "2026-08-14",
           "citation": "When enabled, Crawler Hints is a global setting for your entire website."
+        }
+      ]
+    },
+    {
+      "id": "cache-css-bord",
+      "produit": "Cache",
+      "nom": "Cache par défaut au bord : une feuille de style à adresse stable survit à une mise en production",
+      "effet": "Cloudflare met en cache par extension de fichier, CSS comprises, et pas le HTML ni le JSON : après une mise en production, la page neuve part et la feuille de la veille reste servie. Sans Cache-Control ni Expires de l'origine, une réponse 200 reste 120 minutes en cache au bord (Edge TTL par défaut).",
+      "offre": "non précisée par la page lue",
+      "noeuds": [{"id": 28, "chemin": "06-technique/01-crawl"}],
+      "constat_produit": "C-057, un produit, 19/08/2026 : une feuille de style de la veille servie avec une page neuve, cf-cache-status: HIT, max-age=14400. Fait constaté par ce produit, rapporté d'après le corpus experts-forge (corpus-ops-cloudflare.md), non rejoué ici ; la valeur 14400 n'est pas sur la page Cloudflare, et les 120 minutes de la page sont le défaut sans Cache-Control, pas la durée du constat.",
+      "a_verifier": "Après une mise en production derrière Cloudflare, relever cf-cache-status et Cache-Control de la feuille de style avant de juger le rendu d'une page neuve : une feuille de la veille peut accompagner un HTML neuf. Le remède (une empreinte dans le nom du fichier, ou une purge jouée à chaque mise en production) est la recommandation du corpus experts-forge, pas une phrase de la page Cloudflare, et il relève de l'exploitation (forge-ops), pas de l'audit. Le rattachement au nœud 28 est le choix de ce référentiel, non sourcé. Aucune zone réelle n'a été lue.",
+      "sources": [
+        {
+          "page": "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
+          "date_affichee": "2026-09-14",
+          "lu_le": "2026-12-06",
+          "citation": "Cloudflare only caches based on file extension and not by MIME type. The Cloudflare CDN does not cache HTML or JSON by default."
+        },
+        {
+          "page": "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
+          "date_affichee": "2026-09-14",
+          "lu_le": "2026-12-06",
+          "emplacement": "tableau « Default cached file extensions »",
+          "citation": "| CSS | FLAC | MID | PLS | TAR | XLSX | |"
+        },
+        {
+          "page": "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
+          "date_affichee": "2026-09-14",
+          "lu_le": "2026-12-06",
+          "emplacement": "tableau « Edge TTL »",
+          "citation": "| 200, 206, 301 | 120m |"
+        },
+        {
+          "page": "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/",
+          "date_affichee": "2026-09-14",
+          "lu_le": "2026-12-06",
+          "citation": "By default, Cloudflare caches certain HTTP response codes with the following  [Edge Cache TTL](https://developers.cloudflare.com/cache/how-to/edge-browser-cache-ttl/#edge-cache-ttl) when a `cache-control` directive or `expires` response header are not present."
         }
       ]
     },

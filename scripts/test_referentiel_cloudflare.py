@@ -154,7 +154,9 @@ def main() -> int:
     altere("source sans date affichee",
            lambda r: r["reglages"][0]["sources"][0].pop("date_affichee"), "date_affichee illisible")
     altere("date affichee posterieure a la verification",
-           lambda r: r["reglages"][0]["sources"][0].update(date_affichee="2026-10-30"), "postérieure")
+           lambda r: r["reglages"][0]["sources"][0].update(
+               date_affichee=(dt.date.fromisoformat(r["date_verification"]) + dt.timedelta(days=1)).isoformat()),
+           "postérieure")
     altere("citation vide", lambda r: r["reglages"][1]["sources"][0].update(citation="  "), "citation vide")
     altere("page hors de la documentation Cloudflare",
            lambda r: r["reglages"][2]["sources"][0].update(page="https://blog.exemple.fr/cloudflare"),
