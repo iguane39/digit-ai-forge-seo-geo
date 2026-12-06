@@ -6,6 +6,8 @@
 
 **Version 1.1.2 — 2026-10-19.** TF-1901 : une ligne de matrice pour le rapport « Generative AI performance » de la Search Console (nœuds 58 et 70). Les gestes datés vivent dans `gestes-google-verifies.md` ; la grille n'est pas modifiée.
 
+**Version 1.1.3 — 2026-12-06.** TF-2749 : la restriction de l'API Indexing de Google s'écrit sous « Ce que le runtime possède réellement ». Aucune ligne de matrice ni aucun compte ne change.
+
 À charger en **R0**, pour déclarer honnêtement ce qui sera mesurable avant d'analyser.
 
 ## Principe
@@ -32,6 +34,8 @@ Ce tableau dit ce que la session peut faire d'elle-même, et la limite dure de c
 **Absents, sans exception** : index de backlinks (Ahrefs / Semrush / Majestic), source de volume de recherche, logs serveur, navigateur headless.
 
 **Google Search Console et Google Analytics 4 ne sont plus « absents sans exception »** : le runtime les lit par la voie connecteur, quand le client ouvre son accès. Sans cet accès, la voie est fermée et seul l'export les apporte ; sans export non plus, ils sont absents et les nœuds qui en dépendent restent non mesurables. Ce que la voie exige : section suivante.
+
+**L'API Indexing de Google ne sert pas à hâter l'indexation d'une page de service.** Le runtime n'a de toute façon aucune voie d'écriture chez Google : la voie connecteur est en lecture seule (règle 1 de la section suivante). La page de Google la réserve à deux types de pages : « The Indexing API can only be used to crawl pages with either JobPosting or BroadcastEvent embedded in a VideoObject » (`https://developers.google.com/search/apis/indexing-api/v3/quickstart`, mise à jour affichée le 2026-11-07, lue le 2026-12-06). Une action d'audit n'écrit donc pas « notifier Google par l'API Indexing » pour une page de service, un article ou une fiche produit : la page ne l'ouvre pas à d'autres pages. Pour signaler des URL, Google décrit le sitemap, déclaré par la Search Console, son API ou une ligne `Sitemap:` du `robots.txt` (`https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap`, aucune date affichée, lue le 2026-12-06 par le corpus `corpus-seo-web.md` d'experts-forge, rapportée et non relue ici).
 
 ## Deux voies pour Search Console et Google Analytics 4
 
