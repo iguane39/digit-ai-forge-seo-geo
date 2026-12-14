@@ -26,6 +26,7 @@ Python 3, bibliotheque standard uniquement.
 
 from __future__ import annotations
 
+import datetime as dt
 import re
 import urllib.parse
 from dataclasses import dataclass, field
@@ -46,6 +47,20 @@ URL_MAX = 100
 LIENS_PAR_1000_MIN = 3
 LIENS_PAR_1000_MAX = 5
 
+# Types de balisage retires, tels que l'amont les liste (`seo-schema 59`, K8-12), rapportes
+# et non rejoues (catalogue, « Ce qui reste non resolu »). Compares sans casse ni blanc.
+TYPES_RETIRES = ("HowTo", "SpecialAnnouncement", "CourseInfo", "EstimatedSalary",
+                 "LearningVideo", "ClaimReview", "VehicleListing", "Practice Problem")
+
+# Proprietes dont la valeur est une URL / une date, pour K8-10 et K8-11. Liste du
+# redacteur de la vague (le catalogue n'en donne pas) : elle ne couvre que des proprietes
+# dont schema.org fixe le type URL ou Date. `@id` en est exclu a dessein : un identifiant
+# de noeud peut etre relatif sans etre une URL a dereferencer.
+PROPRIETES_URL = ("url", "image", "logo", "sameAs", "contentUrl", "embedUrl",
+                  "thumbnailUrl", "mainEntityOfPage", "item")
+PROPRIETES_DATE = ("datePublished", "dateModified", "dateCreated", "datePosted",
+                   "uploadDate", "startDate", "endDate", "validFrom", "validThrough",
+                   "priceValidUntil", "expires")
 
 # Noeud de la grille auquel le catalogue rattache chaque controle (information : un
 # avertissement ne cree ni ne modifie aucun noeud). None = « aucun noeud (redacteur) ».
@@ -54,6 +69,7 @@ NOEUDS = {
     "K3-02": 27,
     "K4-02": 28, "K4-05": 28, "K4-06": 28, "K4-07": 28, "K4-08": 28, "K4-09": 28,
     "K6-03": 14, "K6-05": 14,
+    "K8-06": 33, "K8-10": 33, "K8-11": 33, "K8-12": 33,
 }
 # Controles qui suivent exactement la condition d'un autre : un seul avertissement, qui
 # porte les deux identifiants (`controle` + `couvre`) plutot que deux lignes jumelles.
@@ -249,6 +265,120 @@ def k6_05(c: Contexte) -> list[dict]:
                 f"{LIENS_PAR_1000_MAX})")]
 
 
+# --- K8 : donnees structurees (JSON-LD deja parse) ---------------------------------------
+
+def _noeuds(bloc):
+    """Tous les dictionnaires d'un bloc JSON-LD, imbrications et @graph compris."""
+    pile = [bloc]
+    while pile:
+        x = pile.pop()
+        if isinstance(x, dict):
+            yield x
+            pile.extend(x.values())
+        elif isinstance(x, list):
+            pile.extend(x)
+
+
+def k8_06(c: Contexte) -> list[dict]:
+    """K8-06 : @context manquant sur un noeud racine (un tableau racine : chaque element)."""
+    sans = 0
+    for bloc in c.json_ld:
+        for racine in (bloc if isinstance(bloc, list) else [bloc]):
+            if isinstance(racine, dict) and "@context" not in racine:
+                sans += 1
+    if sans:
+        return [_av("K8-06", "contexte_manquant", f"{sans} noeud(s) racine sans @context")]
+    return []
+
+
+def _valeurs_texte(v):
+    """Les chaines d'une valeur de propriete (chaine seule ou liste de chaines)."""
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, list):
+        for x in v:
+            if isinstance(x, str):
+                yield x
+
+
+def k8_10(c: Contexte) -> list[dict]:
+    """K8-10 : URL relative (ou sans schema) dans une propriete de type URL."""
+    relatives = []
+    for bloc in c.json_ld:
+        for n in _noeuds(bloc):
+            for prop in PROPRIETES_URL:
+                for v in _valeurs_texte(n.get(prop)):
+                    if v.strip() and not urllib.parse.urlsplit(v.strip()).scheme:
+                        relatives.append(f"{prop}={v.strip()}")
+    if relatives:
+        return [_av("K8-10", "url_relative_dans_balisage",
+                    f"{len(relatives)} valeur(s), ex. {relatives[0]}")]
+    return []
+
+
+_RE_DATE = re.compile(r"^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$")
+_RE_DATE_HEURE = re.compile(
+    r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?"
+    r"(?:Z|[+-]\d{2}:?\d{2})?$")
+
+
+def date_iso_valide(texte: str) -> bool:
+    """ISO 8601 : AAAA, AAAA-MM, AAAA-MM-JJ ou date et heure `T` (secondes et fuseau
+    facultatifs). Le calendrier est verifie : 2026-02-30 est refuse."""
+    t = texte.strip()
+    m = _RE_DATE.match(t)
+    if m:
+        a, mo, j = int(m.group(1)), int(m.group(2) or 1), int(m.group(3) or 1)
+        h = mi = s = 0
+    else:
+        m = _RE_DATE_HEURE.match(t)
+        if not m:
+            return False
+        a, mo, j, h, mi = (int(m.group(i)) for i in range(1, 6))
+        s = int(m.group(6) or 0)
+    try:
+        dt.date(a, mo, j)
+    except ValueError:
+        return False
+    return h < 24 and mi < 60 and s < 60
+
+
+def k8_11(c: Contexte) -> list[dict]:
+    """K8-11 : valeur d'une propriete de date qui n'est pas de l'ISO 8601."""
+    invalides = []
+    for bloc in c.json_ld:
+        for n in _noeuds(bloc):
+            for prop in PROPRIETES_DATE:
+                for v in _valeurs_texte(n.get(prop)):
+                    if not date_iso_valide(v):
+                        invalides.append(f"{prop}={v.strip()}")
+    if invalides:
+        return [_av("K8-11", "date_non_iso",
+                    f"{len(invalides)} valeur(s), ex. {invalides[0]}")]
+    return []
+
+
+def _nom_type(t: str) -> str:
+    """`https://schema.org/HowTo`, `schema:HowTo` et `HowTo` se comparent pareil."""
+    dernier = re.split(r"[/:#]", t.strip())[-1]
+    return re.sub(r"[\s_-]+", "", dernier).lower()
+
+
+def k8_12(c: Contexte) -> list[dict]:
+    """K8-12 : type de balisage retire (liste de l'amont : TYPES_RETIRES)."""
+    retires = {_nom_type(t): t for t in TYPES_RETIRES}
+    trouves = set()
+    for bloc in c.json_ld:
+        for n in _noeuds(bloc):
+            t = n.get("@type")
+            for nom in (t if isinstance(t, list) else [t]):
+                if isinstance(nom, str) and _nom_type(nom) in retires:
+                    trouves.add(retires[_nom_type(nom)])
+    if trouves:
+        return [_av("K8-12", "type_retire", "type(s) retire(s) : " + ", ".join(sorted(trouves)))]
+    return []
+
+
 # --- Registre et point d'entree ------------------------------------------------------------
 
 CONTROLES = (k2_02,
@@ -263,7 +393,11 @@ CONTROLES = (k2_02,
              k4_08,
              k4_09,
              k6_03,
-             k6_05)
+             k6_05,
+             k8_06,
+             k8_10,
+             k8_11,
+             k8_12)
 
 
 def identifiants() -> list[str]:
