@@ -26,6 +26,7 @@ Python 3, bibliotheque standard uniquement.
 
 from __future__ import annotations
 
+import re
 import urllib.parse
 from dataclasses import dataclass, field
 
@@ -38,6 +39,9 @@ VERSION_CATALOGUE = "1.1.0"
 # Source : amont `claude-seo` au commit ab9fe9f, relevee le 2026-12-14.
 TITLE_MIN = 30
 TITLE_MAX = 60
+# URL trop longue : `seo-technical 145` (K4-02), 100 caracteres. K4-04 (`seo-page 49`) ne
+# donne aucun chiffre : elle suit la meme condition, declaree via `couvre`.
+URL_MAX = 100
 
 
 # Noeud de la grille auquel le catalogue rattache chaque controle (information : un
@@ -45,10 +49,11 @@ TITLE_MAX = 60
 NOEUDS = {
     "K2-02": 50, "K2-05": 31, "K2-07": 31, "K2-17": None,
     "K3-02": 27,
+    "K4-02": 28, "K4-05": 28, "K4-06": 28, "K4-07": 28, "K4-08": 28, "K4-09": 28,
 }
 # Controles qui suivent exactement la condition d'un autre : un seul avertissement, qui
 # porte les deux identifiants (`controle` + `couvre`) plutot que deux lignes jumelles.
-COUVRE: dict = {}
+COUVRE = {"K4-02": ("K4-04",)}
 
 
 @dataclass
@@ -148,13 +153,68 @@ def k3_02(c: Contexte) -> list[dict]:
     return []
 
 
+# --- K4 : forme des URL -------------------------------------------------------------------
+
+def k4_02(c: Contexte) -> list[dict]:
+    """K4-02 (et K4-04) : URL de plus de URL_MAX caracteres, schema et hote compris."""
+    n = len(c.url)
+    if n > URL_MAX:
+        return [_av("K4-02", "url_trop_longue",
+                    f"{n} caracteres, au-dessus des {URL_MAX} de l'amont")]
+    return []
+
+
+def k4_05(c: Contexte) -> list[dict]:
+    """K4-05 : URL qui porte des parametres (une query)."""
+    q = urllib.parse.urlsplit(c.url).query
+    return [_av("K4-05", "url_avec_parametres", f"query « {q} »")] if q else []
+
+
+def k4_06(c: Contexte) -> list[dict]:
+    """K4-06 : majuscule dans le chemin (l'hote est insensible a la casse, la query est lue
+    telle quelle par le site : ni l'un ni l'autre n'est juge). Les chiffres hexadecimaux
+    d'un encodage en pourcentage (%C3%AE) sont des majuscules d'ecriture, pas du nom."""
+    chemin = urllib.parse.urlsplit(c.url).path
+    lu = re.sub(r"%[0-9A-Fa-f]{2}", "", chemin)
+    return ([_av("K4-06", "url_avec_majuscules", f"chemin {chemin}")]
+            if lu != lu.lower() else [])
+
+
+def k4_07(c: Contexte) -> list[dict]:
+    """K4-07 : tiret bas dans le chemin."""
+    chemin = urllib.parse.urlsplit(c.url).path
+    return [_av("K4-07", "url_avec_tiret_bas", f"chemin {chemin}")] if "_" in chemin else []
+
+
+def k4_08(c: Contexte) -> list[dict]:
+    """K4-08 : caractere non ASCII dans le chemin ou la query, ecrit tel quel ou encode en
+    pourcentage (une adresse en %C3%A9 designe un caractere non ASCII)."""
+    sp = urllib.parse.urlsplit(c.url)
+    lu = urllib.parse.unquote(sp.path + "?" + sp.query)
+    if any(ord(ch) > 127 for ch in lu):
+        return [_av("K4-08", "url_non_ascii", f"chemin {sp.path}")]
+    return []
+
+
+def k4_09(c: Contexte) -> list[dict]:
+    """K4-09 : double barre oblique dans le chemin."""
+    chemin = urllib.parse.urlsplit(c.url).path
+    return [_av("K4-09", "url_double_barre", f"chemin {chemin}")] if "//" in chemin else []
+
+
 # --- Registre et point d'entree ------------------------------------------------------------
 
 CONTROLES = (k2_02,
              k2_05,
              k2_07,
              k2_17,
-             k3_02)
+             k3_02,
+             k4_02,
+             k4_05,
+             k4_06,
+             k4_07,
+             k4_08,
+             k4_09)
 
 
 def identifiants() -> list[str]:
