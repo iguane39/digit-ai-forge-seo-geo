@@ -8,6 +8,8 @@
 
 **Version 1.1.3 — 2026-12-06.** TF-2749 : la restriction de l'API Indexing de Google s'écrit sous « Ce que le runtime possède réellement ». Aucune ligne de matrice ni aucun compte ne change.
 
+**Version 1.1.4 — 2026-12-14.** TF-3193 : la ligne « Generative AI performance » (nœuds 58 et 70) porte les clics et le CTR du rapport (depuis le 2026-12-01) et le paramètre `scope=generativeAi` de l'API Search Analytics (depuis le 2026-12-09), établis par la revue du 2026-12-14 de `gestes-google-verifies.md`. Le statut « à demander », les nœuds et les comptes ne changent pas.
+
 À charger en **R0**, pour déclarer honnêtement ce qui sera mesurable avant d'analyser.
 
 ## Principe
@@ -72,7 +74,7 @@ La matrice dit, pour chaque source, si elle est disponible, quels nœuds elle se
 | **Déclaratif client** | à demander | 65-69, 78 | nœud non renseigné, à marquer `à collecter` (pas `non mesurable`) |
 | **Export GSC** | à demander | 5, 17, 19, 35-38, 40, 44, 49, 53, 70, 71, 72, 75, 76, 77 | sans export **ni connecteur** : **17 nœuds** en non mesurable |
 | **Connecteur GSC** (lecture seule, compte du client) | à ouvrir avec le client | les mêmes nœuds que la ligne « Export GSC » | ces **17 nœuds** sont mesurables tant que la voie est ouverte, `[T1 observé]` ; voie fermée : retour à l'export, puis **17 nœuds** non mesurables |
-| **Rapport « Generative AI performance » (Search Console)** | à demander | 58, 70 | sans export **ni connecteur** : **2 nœuds** sans la mesure officielle des impressions dans les fonctions génératives de Google ; le nœud 58 garde son test manuel daté. Gestes et limites : `gestes-google-verifies.md` |
+| **Rapport « Generative AI performance » (Search Console)** | à demander | 58, 70 | sans export **ni connecteur** : **2 nœuds** sans la mesure officielle des apparitions dans les fonctions génératives de Google : impressions, et depuis le 2026-12-01 clics et CTR moyen dans le rapport (ni position ni détail par requête) ; l'API Search Analytics les expose par `scope=generativeAi` depuis le 2026-12-09, historique depuis le 2026-05-18, et aucun script de la forge ne passe encore ce paramètre ; le nœud 58 garde son test manuel daté. Gestes et limites : `gestes-google-verifies.md`, section 2, revue du 2026-12-14 |
 | **Export GA** | à demander | 10, 45, 46, 47, 73, 77 | sans export **ni connecteur** : **6 nœuds** en non mesurable |
 | **Connecteur GA4** (lecture seule, compte du client) | à ouvrir avec le client | les mêmes nœuds que la ligne « Export GA » | ces **6 nœuds** sont mesurables tant que la voie est ouverte, `[T1 observé]` ; voie fermée : retour à l'export, puis **6 nœuds** non mesurables |
 | **CRM / e-commerce** | à demander | 7, 8, 10, 73, 74 | **5 nœuds** en non mesurable |
