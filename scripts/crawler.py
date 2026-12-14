@@ -38,6 +38,8 @@ from collections import deque
 from html.parser import HTMLParser
 from pathlib import Path
 
+import controles_claude_seo as claude_seo
+
 AGENT = "forge-seo/1.0 (audit SEO ; +contact via le commanditaire de l'audit)"
 PLAFOND = 200
 # Borne DURE de `--jusqu-a-epuisement` : « jusqu'a epuisement » ne veut pas dire
@@ -399,6 +401,14 @@ def crawler(racine: str, plafond: int, delai: float, rendu_js: bool = False,
             except json.JSONDecodeError as e:
                 json_ld_erreurs.append(str(e))
 
+        # Controles de Claude SEO, vague 1 (TF-3193) : AVERTISSEMENTS seuls. Ils lisent ce
+        # que la page vient de livrer, ne touchent ni `indexable`, ni un compteur, ni un
+        # noeud. Une page qui n'a pas repondu 200 n'est pas evaluee.
+        avertissements = []
+        if code == 200 and corps:
+            avertissements = claude_seo.evaluer(
+                claude_seo.contexte_de(url, finale, p, json_ld))
+
         vues[url] = {
             "url": chemin,
             "type_gabarit": gabarit(chemin),
@@ -421,6 +431,7 @@ def crawler(racine: str, plafond: int, delai: float, rendu_js: bool = False,
             "preuve": "T1",
             "json_ld": json_ld,
             "json_ld_erreurs": json_ld_erreurs,
+            "avertissements": avertissements,
             "_mots": p.mots,
             "_redirections": chaine,
         }
@@ -538,6 +549,14 @@ def crawler(racine: str, plafond: int, delai: float, rendu_js: bool = False,
                 for nom in (t if isinstance(t, list) else [t] if t else []):
                     types_json_ld[str(nom)] = types_json_ld.get(str(nom), 0) + 1
 
+    # Avertissements de la vague 1 (TF-3193) : pages touchees, par identifiant de controle.
+    # Un controle qui en couvre un autre (`couvre`) compte pour les deux identifiants.
+    par_controle: dict[str, int] = {}
+    for p in pages:
+        for a in p["avertissements"]:
+            for ident in (a["controle"], *a.get("couvre", [])):
+                par_controle[ident] = par_controle.get(ident, 0) + 1
+
     return {
         "collecte": {
             "outil": "forge-seo/crawler.py",
@@ -551,6 +570,11 @@ def crawler(racine: str, plafond: int, delai: float, rendu_js: bool = False,
             "robots_txt_lu": robots_lu,
             "urls_bloquees_par_robots": bloquees,
             "rendu_javascript": rendu_js,
+            "controles_claude_seo": {
+                "catalogue": claude_seo.VERSION_CATALOGUE,
+                "regime": "avertissement : aucun effet sur un score, un noeud ou un verdict",
+                "controles": claude_seo.identifiants(),
+            },
             "sitemaps_lus": sitemap["fichiers"],
             "sitemaps_en_erreur": sitemap["erreurs"],
             "limite": (
@@ -628,6 +652,8 @@ def crawler(racine: str, plafond: int, delai: float, rendu_js: bool = False,
             "pages_json_ld_en_erreur": sum(1 for p in pages if p["json_ld_erreurs"]),
             "types_json_ld": dict(
                 sorted(types_json_ld.items(), key=lambda kv: (-kv[1], kv[0]))),
+            "pages_avec_avertissements": sum(1 for p in pages if p["avertissements"]),
+            "avertissements_par_controle": dict(sorted(par_controle.items())),
             # Les compteurs ci-dessus autres que ceux du graphe restent EXACTS, mais
             # sur l'echantillon crawle et non sur le site : leur denominateur est dit
             # ici pour qu'aucune proportion ne se calcule sur le mauvais total (le
@@ -733,6 +759,10 @@ def main() -> int:
     if s["pages_json_ld_en_erreur"]:
         print(f"  JSON-LD illisible   : {s['pages_json_ld_en_erreur']} page(s) — "
               "voir json_ld_erreurs dans le fichier de crawl")
+    if s["pages_avec_avertissements"]:
+        print(f"  avertissements Claude SEO : {s['pages_avec_avertissements']} page(s) — "
+              + ", ".join(f"{k} ({n})" for k, n in s["avertissements_par_controle"].items())
+              + " (vague 1, sans effet sur les scores)")
     if not res["collecte"]["robots_txt_lu"]:
         print("  ATTENTION robots.txt illisible — crawl mené sans ses directives")
     if res["collecte"]["urls_bloquees_par_robots"]:
