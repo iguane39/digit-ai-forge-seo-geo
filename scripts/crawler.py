@@ -251,6 +251,35 @@ RE_LOC = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>", re.I)
 RE_SITEMAP_INDEX = re.compile(r"<sitemapindex", re.I)
 
 
+def lire_robots(depart: str) -> tuple[urllib.robotparser.RobotFileParser, bool, str]:
+    """Lit robots.txt avec l'agent du crawler et rend (analyseur, lu, texte).
+
+    `RobotFileParser.read()` demandait le fichier sous l'agent par defaut de Python
+    (« Python-urllib ») : un site qui refuse cet agent en 403 etait lu « tout interdit »,
+    et le crawl rendait 0 page sur un site ouvert a tous (www.digit-ai.fr, 14/12/2026,
+    403 URL ecartees). Le fichier se lit desormais une seule fois, sous AGENT, l'agent
+    meme qui crawle. Les regles de lecture restent celles de `read()` : 401 ou 403,
+    tout est interdit ; autre code 4xx, tout est permis ; 200, le texte fait foi.
+    Un 5xx interdit tout (RFC 9309, et `can_fetch` rendait deja False apres un 5xx) ;
+    un echec reseau (code 0) laisse `lu` a False, comme avant.
+    """
+    url = urllib.parse.urljoin(depart, "/robots.txt")
+    rp = urllib.robotparser.RobotFileParser()
+    rp.set_url(url)
+    code, _, brut, _ = recuperer(url, xml=True)
+    texte = brut.decode("utf-8", "replace") if brut and 200 <= code < 300 else ""
+    if code in (401, 403) or code >= 500:
+        rp.disallow_all = True
+        return rp, True, ""
+    if 400 <= code < 500:
+        rp.allow_all = True
+        return rp, True, ""
+    if 200 <= code < 300:
+        rp.parse(texte.splitlines())
+        return rp, True, texte
+    return rp, False, ""
+
+
 def lire_sitemaps(depart: str, robots_txt: str, plafond_index: int = 25) -> dict:
     """Lit le ou les sitemap.xml et retourne l'inventaire DECLARE du site (TF-0043).
 
@@ -327,16 +356,7 @@ def crawler(racine: str, plafond: int, delai: float, rendu_js: bool = False,
         navigateur = pw_ctx.chromium.launch()
         page_pw = navigateur.new_page(user_agent=AGENT)
 
-    rp = urllib.robotparser.RobotFileParser()
-    rp.set_url(urllib.parse.urljoin(depart, "/robots.txt"))
-    robots_txt = ""
-    try:
-        rp.read()
-        robots_lu = True
-    except Exception:
-        robots_lu = False
-    _, _, brut_robots, _ = recuperer(urllib.parse.urljoin(depart, "/robots.txt"), xml=True)
-    robots_txt = brut_robots.decode("utf-8", "replace") if brut_robots else ""
+    rp, robots_lu, robots_txt = lire_robots(depart)
 
     sitemap = lire_sitemaps(depart, robots_txt)
 
@@ -674,6 +694,11 @@ def crawler(racine: str, plafond: int, delai: float, rendu_js: bool = False,
 
 
 def main() -> int:
+    # La console Windows est en cp1252 : un « ≥ » du compte rendu faisait sortir le crawl
+    # en exit 1 APRES l'ecriture du JSON (14/12/2026). La sortie passe en UTF-8.
+    for flux in (sys.stdout, sys.stderr):
+        if hasattr(flux, "reconfigure"):
+            flux.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser(description="Crawl du site audité — étape 1 du pipeline.")
     p.add_argument("--projet", required=True, help="chemin du projet audité")
     p.add_argument("--url", required=True, help="URL racine du site")
