@@ -42,6 +42,9 @@ TITLE_MAX = 60
 # URL trop longue : `seo-technical 145` (K4-02), 100 caracteres. K4-04 (`seo-page 49`) ne
 # donne aucun chiffre : elle suit la meme condition, declaree via `couvre`.
 URL_MAX = 100
+# Liens internes pour 1 000 mots : `seo-content 107` (K6-05), « 3 a 5 ».
+LIENS_PAR_1000_MIN = 3
+LIENS_PAR_1000_MAX = 5
 
 
 # Noeud de la grille auquel le catalogue rattache chaque controle (information : un
@@ -50,6 +53,7 @@ NOEUDS = {
     "K2-02": 50, "K2-05": 31, "K2-07": 31, "K2-17": None,
     "K3-02": 27,
     "K4-02": 28, "K4-05": 28, "K4-06": 28, "K4-07": 28, "K4-08": 28, "K4-09": 28,
+    "K6-03": 14, "K6-05": 14,
 }
 # Controles qui suivent exactement la condition d'un autre : un seul avertissement, qui
 # porte les deux identifiants (`controle` + `couvre`) plutot que deux lignes jumelles.
@@ -202,6 +206,49 @@ def k4_09(c: Contexte) -> list[dict]:
     return [_av("K4-09", "url_double_barre", f"chemin {chemin}")] if "//" in chemin else []
 
 
+# --- K6 : liens et ancres -----------------------------------------------------------------
+
+def k6_03(c: Contexte) -> list[dict]:
+    """K6-03 : lien dont l'href ecrit en toutes lettres une URL http://. Un lien relatif ou
+    sans schema herite du schema de la page : il n'est pas lu ici (la page elle-meme servie
+    en http releve de K1, pas de ce controle)."""
+    http = [h.strip() for h, _ in c.liens if h.strip().lower().startswith("http://")]
+    if http:
+        return [_av("K6-03", "lien_vers_http",
+                    f"{len(http)} lien(s) vers une URL http:// (ex. {http[0]})")]
+    return []
+
+
+def _est_interne(href: str, c: Contexte) -> bool:
+    href = href.strip()
+    if not href or href.startswith("#"):
+        return False
+    sp = urllib.parse.urlsplit(urllib.parse.urljoin(c.base, href))
+    hote = urllib.parse.urlsplit(c.url).netloc.lower()
+    return sp.scheme in ("http", "https") and sp.netloc.lower() == hote
+
+
+def k6_05(c: Contexte) -> list[dict]:
+    """K6-05 : 3 a 5 liens internes pour 1 000 mots. Liens contextuels seuls (hors nav,
+    header, footer, aside, comme le champ `liens_internes_entrants`), ancres `#` et
+    schemas autres que http(s) exclus ; mots = ceux que le crawler compte deja (hors
+    title, H1 et scripts). Une page sans mot n'a pas de ratio : elle n'est pas jugee."""
+    if c.mots <= 0:
+        return []
+    n = sum(1 for h, ctx in c.liens if ctx and _est_interne(h, c))
+    ratio = n * 1000 / c.mots
+    if ratio < LIENS_PAR_1000_MIN:
+        motif = "liens_internes_sous_la_plage"
+    elif ratio > LIENS_PAR_1000_MAX:
+        motif = "liens_internes_au_dessus_de_la_plage"
+    else:
+        return []
+    return [_av("K6-05", motif,
+                f"{n} lien(s) interne(s) contextuel(s) pour {c.mots} mots, soit "
+                f"{ratio:.1f} pour 1 000 (plage de l'amont : {LIENS_PAR_1000_MIN} a "
+                f"{LIENS_PAR_1000_MAX})")]
+
+
 # --- Registre et point d'entree ------------------------------------------------------------
 
 CONTROLES = (k2_02,
@@ -214,7 +261,9 @@ CONTROLES = (k2_02,
              k4_06,
              k4_07,
              k4_08,
-             k4_09)
+             k4_09,
+             k6_03,
+             k6_05)
 
 
 def identifiants() -> list[str]:
