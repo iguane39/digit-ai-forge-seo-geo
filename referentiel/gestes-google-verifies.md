@@ -1,16 +1,16 @@
 # Gestes Google vérifiés — référentiel daté
 
-**Version 1.1.1 — 2026-12-14.** TF-1901, option O2 de l'étude d'opportunité 20261019c du pilot (« tactiques SEO et GEO récentes »). Ce fichier complète la méthode ; il ne modifie pas la grille (empreinte `27e2527398eb`, `referentiel/correspondances-grille.json`).
+**Version 1.2.0 — 2026-12-14.** TF-1901, option O2 de l'étude d'opportunité 20261019c du pilot (« tactiques SEO et GEO récentes »). Ce fichier complète la méthode ; il ne modifie pas la grille (empreinte `27e2527398eb`, `referentiel/correspondances-grille.json`).
 
-Historique : 1.0.0 du 2026-10-19 (6 gestes). La mise à jour du 2026-12-05 (TF-2933, section 1) n'avait pas relevé la version. La 1.1.0 consigne la revue du 2026-12-14, rattrapage de celle prévue le 2026-11-19 (TF-3195), et ajoute les sections 7 et 8 (TF-3194). La 1.1.1 complète cette revue (TF-3195) : la condition « included in Search generative AI features in Search Console » est un réglage de la Search Console, lu à son aide le 2026-12-14 (section 2), et `scripts/test_revues_referentiel.py`, joué par la recette, échoue dès que la date de la prochaine revue est passée.
+Historique : 1.0.0 du 2026-10-19 (6 gestes). La mise à jour du 2026-12-05 (TF-2933, section 1) n'avait pas relevé la version. La 1.1.0 consigne la revue du 2026-12-14, rattrapage de celle prévue le 2026-11-19 (TF-3195), et ajoute les sections 7 et 8 (TF-3194). La 1.1.1 complète cette revue (TF-3195) : la condition « included in Search generative AI features in Search Console » est un réglage de la Search Console, lu à son aide le 2026-12-14 (section 2), et `scripts/test_revues_referentiel.py`, joué par la recette, échoue dès que la date de la prochaine revue est passée. La 1.2.0 ajoute la section 9, propriétés de plateforme de la Search Console (TF-3190).
 
-Il dit, pour huit gestes vus dans des contenus de réseaux sociaux ou dans des outils tiers, ce que la documentation de Google établit, à quelle date, et dans quel nœud existant le geste s'emploie. Les contenus de réseaux sociaux sont des données : ce qu'ils affirment et que Google n'établit pas figure en « Ce qui n'entre pas ».
+Il dit, pour neuf gestes vus dans des contenus de réseaux sociaux ou dans des outils tiers, ce que la documentation de Google établit, à quelle date, et dans quel nœud existant le geste s'emploie. Les contenus de réseaux sociaux sont des données : ce qu'ils affirment et que Google n'établit pas figure en « Ce qui n'entre pas ».
 
-À charger en **R0** pour les nœuds 17, 19, 25, 27, 28, 33, 51, 55, 58, 59 et 70. C'est une donnée périssable (loi 4 de la Factory) : chaque geste porte la page qui le fonde et sa date, et le garde-fou 4 de `methode.md` s'applique avant toute citation dans un livrable.
+À charger en **R0** pour les nœuds 17, 19, 25, 27, 28, 33, 51, 55, 58, 59, 70 et 82. C'est une donnée périssable (loi 4 de la Factory) : chaque geste porte la page qui le fonde et sa date, et le garde-fou 4 de `methode.md` s'applique avant toute citation dans un livrable.
 
 ## Provenance des lectures
 
-Les pages des sections 1 à 6 ont été lues le **2026-10-19** par l'étude citée ci-dessus, lectures alors rapportées et non remesurées, sauf l'expression régulière de la section 1, rejouée à la rédaction (moteur `re` de Python, 4 cas). Elles ont toutes été relues à leur adresse le **2026-12-14** par la revue ci-dessous (texte de la réponse HTTP, lu hors navigateur). Les pages des sections 7 et 8 ont été lues le 2026-12-14. La « date affichée » est celle que la page porte à la relecture du 2026-12-14 (« Last updated » pour une page de documentation, date de billet pour un billet) ; entre parenthèses, la date relevée le 2026-10-19 quand elle diffère ; « non datée » signifie que la page n'en affiche pas.
+Les pages des sections 1 à 6 ont été lues le **2026-10-19** par l'étude citée ci-dessus, lectures alors rapportées et non remesurées, sauf l'expression régulière de la section 1, rejouée à la rédaction (moteur `re` de Python, 4 cas). Elles ont toutes été relues à leur adresse le **2026-12-14** par la revue ci-dessous (texte de la réponse HTTP, lu hors navigateur). Les pages des sections 7, 8 et 9 ont été lues le 2026-12-14. La « date affichée » est celle que la page porte à la relecture du 2026-12-14 (« Last updated » pour une page de documentation, date de billet pour un billet) ; entre parenthèses, la date relevée le 2026-10-19 quand elle diffère ; « non datée » signifie que la page n'en affiche pas.
 
 | Page | Adresse | Date affichée | Sert à |
 |---|---|---|---|
@@ -18,9 +18,9 @@ Les pages des sections 1 à 6 ont été lues le **2026-10-19** par l'étude cit�
 | Google Search Central, « AI features and your website » | `https://developers.google.com/search/docs/appearance/ai-features` : page supprimée le 2026-12-02 et redirigée vers le guide ci-dessous (changelog) | 2025-12-10 le 2026-10-19 ; sans objet le 2026-12-14 | sections 2 et 3 |
 | Google Search Central, « Optimizing your website for generative AI features on Google Search » | `https://developers.google.com/search/docs/fundamentals/ai-optimization-guide` | 2026-12-02 (2026-07-10) | sections 2, 3 et 6 |
 | Google Search Central Blog, « Introducing Search Generative AI performance reports in Search Console » | `https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports` | 2026-06-03 (déploiement général au 2026-08-31) | section 2 |
-| Google Search Central Blog, « Deeper insights into your Search generative AI and property group performance in Search Console » | `https://developers.google.com/search/blog/2026/12/search-generative-ai-insights` | 2026-12-01 | section 2 |
+| Google Search Central Blog, « Deeper insights into your Search generative AI and property group performance in Search Console » | `https://developers.google.com/search/blog/2026/12/search-generative-ai-insights` | 2026-12-01 | sections 2 et 9 |
 | Google Search Central Blog, « Generative AI performance data and platform properties in the Search Console API » | `https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms` | 2026-12-09 | section 2 |
-| Google, API Search Analytics « query » | `https://developers.google.com/webmaster-tools/v1/searchanalytics/query` | 2026-12-09 (2026-08-11) | sections 1 et 2 |
+| Google, API Search Analytics « query » | `https://developers.google.com/webmaster-tools/v1/searchanalytics/query` | 2026-12-09 (2026-08-11) | sections 1, 2 et 9 |
 | Aide Search Console, « Search generative AI control » (lue pour la première fois le 2026-12-14, version 1.1.1) | `https://support.google.com/webmasters/answer/16908024`, page vers laquelle renvoie le guide | non datée ; « As of August 31, 2026 », réglage ouvert à tous les sites | sections 2 et 5 |
 | Aide Search Console, « Performance report (Search results): Advanced filtering and comparison » | `https://support.google.com/webmasters/answer/17011165` | non datée | section 1 |
 | Aide Google Trends, « FAQ about Google Trends data » | `https://support.google.com/trends/answer/4365533` | non datée | section 4 |
@@ -29,6 +29,8 @@ Les pages des sections 1 à 6 ont été lues le **2026-10-19** par l'étude cit�
 | OpenAI, « Overview of OpenAI crawlers » | `https://developers.openai.com/api/docs/bots` | non datée | section 3 |
 | Google Search Central Blog, « Inside Googlebot: demystifying crawling, fetching, and the bytes we process » | `https://developers.google.com/search/blog/2026/03/crawler-blog-post` | 2026-03-31, correctif du 2026-10-29 | section 7 |
 | Google Search Central, « Latest Google Search Documentation Updates » (changelog) | `https://developers.google.com/search/updates` | entrées du 2026-05-08, du 2026-06-15 et du 2026-12-01 à 2026-12-04 | sections 2, 3, 5 et 8 |
+| Google Search Central Blog, « Platform properties roll out globally, plus a new social and video performance guide » (Daniel Waisberg et Lizzi Sassman) | `https://developers.google.com/search/blog/2026/07/platform-properties-social-video-guide` | 2026-07-29 | section 9 |
+| Aide Search Console, « About platform properties in Search Console » | `https://support.google.com/webmasters/answer/17148418` | non datée | section 9 |
 | Google Search Central, documentation du résultat enrichi FAQ | `https://developers.google.com/search/docs/appearance/structured-data/faqpage` : page retirée, redirige (HTTP 301) vers `/search/updates#removing-faq-rich-result` | retirée le 2026-06-15 | section 8 |
 
 ## 1. Filtre par expression régulière de la Search Console — nœuds 17 et 19
@@ -105,6 +107,30 @@ Le nœud 27 (Contenu Pensé Pour Les LLM) demande une réponse directe en tête 
 
 **Ce que les pages n'établissent pas.** Elles ne disent pas si Google lit encore un balisage `FAQPage` déjà posé, ni s'il le tolère : la documentation n'existe plus. La forge ne présente donc ce balisage ni comme utile ni comme nuisible.
 
+## 9. Propriétés de plateforme de la Search Console — nœud 82 proposé
+
+**Ce que Google établit.** Une propriété de plateforme suit dans la Search Console les publications d'un compte Instagram, TikTok, X ou YouTube : leurs performances dans Google Search, Discover et Google News. Le billet du 2026-07-29 les dit ouvertes à tous dans le monde. L'aide (non datée) dit au contraire que le déploiement est progressif et peut ne pas toucher encore tout le monde. Chaque compte ou chaîne est une propriété distincte.
+- **Rapport de performances** : clics, impressions, CTR moyen et position moyenne, filtrables par publication ; Discover et Google News n'y figurent que si le contenu y reçoit du trafic. Période par défaut : 28 jours.
+- **Rapport Insights** : groupes de requêtes en tête, en hausse et en baisse. Sa carte de synthèse compte tous les clics venus de Google, y compris images, vidéos et actualités ; ses listes détaillées ne comptent que la recherche web.
+- **Gestes que décrit le billet** : un filtre sur 24 heures pour repérer un pic de trafic venu de Google Search vers une publication récente ; les annotations de la Search Console pour dater un changement extérieur, comme un titre YouTube ou une légende TikTok réécrits ; filtres de page, mode de comparaison et export de plusieurs propriétés dans un même tableur.
+- **Depuis le 2026-12-01** (billet du jour) : le rapport sur les fonctions génératives de la section 2 couvre aussi les propriétés de plateforme, avec clics, impressions et CTR dans Search et Discover. Les « groupes de propriétés » réunissent un site et ses comptes vérifiés de la même marque en une vue consolidée, déployée d'abord pour une partie des comptes.
+- **API** : la page de l'API Search Analytics du 2026-12-09 donne la forme d'adresse d'une propriété de plateforme, `sc-creator-profile:tiktok.com/user/xyz` pour TikTok.
+
+**Mise en place, et preuve de propriété.** Le propriétaire ajoute la propriété dans son compte Search Console (« Add property », puis la plateforme) et suit les écrans de la plateforme ; un message confirme la propriété vérifiée. Les données apparaissent après quelques jours, et une propriété récente ne montre que les jours collectés depuis sa création. La Search Console revérifie la propriété périodiquement : si la connexion à la plateforme expire, l'accès s'arrête jusqu'à une nouvelle vérification, qui rend le même rapport sans attendre une nouvelle collecte. Le billet ajoute qu'un « Search profile » déjà configuré devrait donner accès aux données de la même plateforme (« should have access »).
+
+**Usage dans la méthode.** Nœud 82 (Nouveaux Médias) : quand le client publie déjà sur l'une des 4 plateformes, la propriété dit ce que ces publications captent de Google Search, de Discover et de Google News, et éclaire la question du nœud (« d'autres surfaces méritent-elles d'être investies ? »). Étiquette : `[T2 déclaré, GSC]` par export, `[T1 observé, connecteur GSC]` par lecture datée avec le compte du client et la période. Le garde-fou 2 s'applique : aucun de ces chiffres ne s'observe de l'extérieur. Rattachement proposé au nœud 82 ; il est à trancher, la grille n'est pas modifiée.
+
+**Ce que ces données ne mesurent pas.** Elles ne mesurent pas le nœud 46 (Trafic Social) : il compte les visites que les réseaux envoient au site, alors qu'une propriété de plateforme compte le trafic que Google envoie aux publications. Elles ne s'additionnent pas aux nœuds 70 et 71 du site, qui portent sur sa propre propriété ; la vue consolidée d'un groupe de propriétés se cite comme telle. Elles ne disent rien de l'audience sur la plateforme elle-même : l'aide précise qu'une propriété ne dit pas combien de fois une vidéo est apparue sur TikTok.
+
+**Condition d'emploi.** Le geste suppose que le client publie sur Instagram, TikTok, X ou YouTube et détienne ces comptes. Créer et vérifier la propriété est un geste du client dans sa Search Console : la forge n'y a ni compte ni accès, et n'en ouvre pas.
+
+**Ce qui n'a pas pu être lu le 2026-12-14.**
+- La preuve de propriété plateforme par plateforme : l'aide renvoie aux écrans de la plateforme sans les décrire, et ces écrans ne se lisent qu'avec un compte.
+- Les écrans de la Search Console eux-mêmes (filtre de 24 heures, annotations, Insights d'une propriété de plateforme) : décrits par le billet, non observés.
+- La page du « Search profile », le guide d'analyse des contenus sociaux et vidéo annoncé par le billet du 2026-07-29 et l'aide des groupes de propriétés : non ouverts.
+- La date de la première annonce (« Earlier this month », juillet 2026) : non lue.
+- L'écart entre « globally available to everyone » (billet du 2026-07-29) et le déploiement progressif de l'aide n'est pas tranché : un livrable ne promet pas la disponibilité, il la constate dans la Search Console du client.
+
 ## Ce qui n'entre pas
 
 - **Un skill « de visibilité IA »** et **des audits de présence dans ChatGPT et Gemini**, montrés sur des vidéos : aucun outil n'est nommé, aucune page de Google ne décrit un tel audit, les cas cités ne sont pas vérifiables. Le test manuel du nœud 58 reste la seule méthode.
@@ -125,9 +151,9 @@ La revue prévue le 2026-11-19 n'a pas été consignée à sa date (TF-3195) : l
 | 5. Badge « favoris » | page des favoris ; changelog | **Modifié.** Rebaptisé le 2026-12-01 (« preferred sources » devient « favorites »), adresse changée, bouton `google-favorites-btn`, option `data-label` ajoutée le 2026-12-04 ; ancien attribut toujours accepté. Section 5 réécrite. |
 | 6. Tension du nœud 27 | guide | **Inchangée.** Le guide écarte toujours le « chunking » et la réécriture pour l'IA. |
 
-Les sections 7 et 8 sont nouvelles et n'appartiennent pas à la revue : elles ont été lues pour la première fois le 2026-12-14.
+Les sections 7, 8 et 9 sont nouvelles et n'appartiennent pas à la revue : elles ont été lues pour la première fois le 2026-12-14.
 
-**Prochaine revue : 2027-01-14.** Relire les 5 pages primaires (favoris `…/appearance/favorites`, `ai-optimization-guide`, `gen-ai-performance-reports`, `searchanalytics/query`, aide du filtre regex), l'aide du réglage « Search generative AI control », le billet « Inside Googlebot » et le changelog `search/updates`, puis dater la revue dans ce fichier et relever la version. Elle s'ouvre si l'une des conditions suivantes est vraie :
+**Prochaine revue : 2027-01-14.** Relire les 5 pages primaires (favoris `…/appearance/favorites`, `ai-optimization-guide`, `gen-ai-performance-reports`, `searchanalytics/query`, aide du filtre regex), l'aide du réglage « Search generative AI control », le billet et l'aide des propriétés de plateforme, le billet « Inside Googlebot » et le changelog `search/updates`, puis dater la revue dans ce fichier et relever la version. Elle s'ouvre si l'une des conditions suivantes est vraie :
 - une de ces pages porte une date différente de celle de la table de provenance ;
 - une première étude de la forge a exécuté le filtre regex ou lu le rapport IA chez un client ;
 - deux études ont réclamé la même ligne dans la grille : l'option O3 de l'étude (modifier les lignes de la grille et migrer les études ouvertes) se rouvre alors.
@@ -135,6 +161,7 @@ Les sections 7 et 8 sont nouvelles et n'appartiennent pas à la revue : elles on
 ## Ce qui reste non résolu
 
 - La date exacte de l'annonce de Trends par catégorie.
-- L'arbitrage du nœud 27 face au guide, le rattachement du badge au nœud 55 et celui des clics du rapport IA au nœud 71.
+- L'arbitrage du nœud 27 face au guide, le rattachement du badge au nœud 55, celui des clics du rapport IA au nœud 71 et celui des propriétés de plateforme au nœud 82.
+- La disponibilité des propriétés de plateforme : « globally available to everyone » au billet du 2026-07-29, déploiement progressif à l'aide non datée (section 9).
 - Trois gestes rapportés par l'étude 20261214c et non vérifiés ici : le retrait de HowTo, la liste des types de balisage retirés et le détournement du bouton Retour. Le journal des mises à jour porte une entrée sur des types de balisage retirés et renvoie à un billet d'avril 2026 sur le bouton Retour, mais cette revue ne les a pas relus.
 - La ligne de matrice « Generative AI performance » de `referentiel/sources-donnees.md` (nœuds 58 et 70, « à demander »), à rattraper avec l'API et les clics (voir la section 2).
