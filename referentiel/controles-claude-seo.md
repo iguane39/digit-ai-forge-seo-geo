@@ -1,5 +1,7 @@
 # Contrôles de Claude SEO à outiller — catalogue daté
 
+**Version 1.2.0 — 2026-12-14.** TF-3193, TF-3203 et TF-3204 : bruit de la vague 1 mesuré sur un site réel (section « Mesure du bruit de la vague 1 ») ; K17-03 et K22-02 écartés, ce qui laisse 303 contrôles versables (section « Arbitrage de K17 et K22 ») ; le rendu d'une page par `--rendu-js` est déclaré à `sources-donnees.md`.
+
 **Version 1.1.0 — 2026-12-14.** TF-3193, vague 1 de l'outillage : 18 identifiants des grappes K2, K3, K4, K6 et K8 sont joués par `scripts/crawler.py`, en avertissement seulement (section « Vague 1 de l'outillage »). Les 305 contrôles et les identifiants restent ceux de la version 1.0.0 ; la grille et son empreinte `7ebe97e92dea` ne bougent pas.
 
 **Version 1.0.0 — 2026-12-14.** TF-3192, option O3 de l'étude d'opportunité 20261214c du pilot (« Claude SEO pour la Factory »). Le porteur l'a retenue par la réponse « A1 » à l'action A-1 du tri des favoris TikTok du 14/12/2026. Source : Claude SEO (`AgriciDaniel/claude-seo`, licence MIT), commit `ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6` du 13/12/2026 à 14:50 UTC, cité `ab9fe9f` ci-dessous. Ce fichier complète la méthode ; il ne modifie pas la grille (empreinte `7ebe97e92dea`, relevée le 2026-12-14 par `scripts/grille.py`). Revue au 2027-01-31, date du plan de revue de l'étude.
@@ -622,6 +624,34 @@ La mesure de bruit sur des missions existantes, que « Nature du fichier » exig
 
 Une extension de la lecture du HTML (description, viewport, charset, lang, doctype, `meta refresh`, cadres et balises obsolètes, balises Twitter, niveaux de titre, texte d'ancre, barre finale brute) et du retour d'en-têtes de `recuperer()` rendrait jugeables 19 de ces contrôles : K2-01, K2-03, K2-04, K2-06, K2-08 à K2-15, K2-19, K2-20, K3-03 à K3-05, K4-03 et K6-01. Ce compte est un jugement du rédacteur de la vague, non rejoué. Une seconde vague le déciderait.
 
+## Mesure du bruit de la vague 1 (TF-3193)
+
+Mesure du 2026-12-14, sur `https://www.digit-ai.fr/`, le site du porteur de la Factory : 60 pages crawlées sur 402 URL connues, toutes en 200, par `scripts/crawler.py --max 60`. Les parts portent sur cet échantillon, pas sur le site. Un seul site : la mesure se refait sur une mission de la forge avant tout passage en bloquant.
+
+| Id | Pages touchées | Part | Lecture |
+|---|---|---|---|
+| `K2-02` | 55 | 92 % | Bruyant : 55 titles dépassent les 60 caractères de l'amont (72 et 82 caractères dans les exemples). Le seuil de l'amont n'est pas sourcé chez Google ; il ne passe pas en bloquant. |
+| `K6-05` | 59 | 98 % | Bruyant : la plage de 3 à 5 liens internes pour 1 000 mots est franchie presque partout (11,2 sur l'accueil, 45,7 sur `/blog`). Le seuil de l'amont n'est pas sourcé ; il ne passe pas en bloquant. |
+| `K2-05` | 7 | 12 % | Défaut réel : `og:url` pointe vers l'accueil alors que le canonical pointe vers la page (exemple : `/a-propos`). |
+| `K3-02` | 6 | 10 % | Défaut réel : des pages de regroupement du blog sans H1 (exemple : `/blog/cluster/agents-automatisation`). |
+| `K2-17` | 1 | 2 % | Défaut réel : `/blog` sans `og:image`. |
+
+128 avertissements au total, 2,13 par page ; 13 des 18 contrôles restent muets sur ce site. La mesure a d'abord rendu 0 page : `robots.txt` était lu sous l'agent par défaut de Python, que ce site refuse en 403. Le crawler le lit désormais sous son propre agent (`lire_robots`, test `scripts/test_robots_agent.py`).
+
+## Arbitrage de K17 et K22 (TF-3203)
+
+L'étude range K17 et K22 sous la forme « Écarter », mais la version 1.0.0 comptait 5 de leurs contrôles parmi les 305 versables. Arbitrage du 2026-12-14, contrôle par contrôle :
+
+| Id | Arbitrage | Motif |
+|---|---|---|
+| `K17-01` | gardé, sous condition | Il ne se joue que sur une liste de liens fournie par le client (export) : la forge n'a pas d'index de liens. |
+| `K17-02` | gardé, sous condition | Même condition : la page source d'un lien n'est connue que par cette liste. |
+| `K17-03` | écarté | Un graphe de liens entre domaines est un index de liens, que `sources-donnees.md` range parmi les absents sans exception. |
+| `K22-01` | gardé | Un double H1 se lit sur la page publiée ; il rejoint les contrôles de titres (K3). |
+| `K22-02` | écarté | Doublon de `K2-02` sur la longueur du title, avec un autre seuil (65 contre 60). |
+
+Le catalogue compte donc 303 contrôles versables. Les identifiants ne changent pas : un contrôle écarté garde le sien, pour qu'une référence ancienne reste lisible.
+
 ## Seuils de l'amont
 
 Les seuils du catalogue sont ceux de l'amont. 4 cas méritent d'être lus avant d'outiller.
@@ -719,11 +749,11 @@ Les 11 notes composites ne sont pas contraires : la forge note des actions (`sco
 - Le rattachement d'un contrôle à un nœud est un jugement du rédacteur. 32 contrôles reçoivent « aucun nœud (rédacteur) ». Les contrôles K21-13 à K21-15, sur les pages comparatives, ne s'accrochent à aucun nœud de l'étude ; le nœud 24 (« Comparatifs ») en est voisin, l'étude ne le cite pas.
 - K20 n'a pas de nœud. L'étude propose le run de suivi (`methode.md`, ligne 162). Le nœud 79 (« Boucles d'amélioration », grille, ligne 296) dit déjà que le couple `snapshot` et `diff` l'instrumente : le rapprochement est du rédacteur, pas de l'étude.
 - K1 n'a pas de nœud. L'étude le range sous « à créer ou à rattacher à 28 ». Créer un nœud change l'empreinte de la grille ; `gestes-google-verifies.md`, ligne 93, réserve ce geste à une seconde étude qui réclame la même ligne. Il n'est pas proposé ici.
-- K17 et K22 portent la forme « Écarter » dans le tableau de l'étude, mais 3 et 2 de leurs lignes comptent dans les 305, parce qu'elles se jouent sans accès payant. Le catalogue les garde pour que le compte tienne. Les outiller reste une décision ouverte. K17-03 lit un graphe public de domaines, sans clé ; il n'a pas été rejoué.
-- K10 et K11-03 à K11-08 peuvent demander le rendu d'une page (cibles tactiles, lisibilité, défilement horizontal, interstitiels, HTML rendu). `--rendu-js` de `scripts/crawler.py` exige Playwright (ligne 321 : refus quand il est absent), alors que `sources-donnees.md`, ligne 34, range le navigateur headless parmi les absents. L'étude classe ces contrôles sans accès et réserve les 4 contrôles à navigateur à l'agent `seo-visual`. Ce tri n'a pas été rejoué.
+- K17 et K22 : arbitrés le 2026-12-14 (section « Arbitrage de K17 et K22 ») ; K17-03 et K22-02 sont écartés.
+- K10 et K11-03 à K11-08 peuvent demander le rendu d'une page (cibles tactiles, lisibilité, défilement horizontal, interstitiels, HTML rendu). `--rendu-js` de `scripts/crawler.py` exige Playwright (ligne 321 : refus quand il est absent), et `sources-donnees.md` le déclare depuis la version 1.1.5 : absent par défaut, chargé par `--rendu-js` quand Playwright est installé. L'étude classe ces contrôles sans accès et réserve les 4 contrôles à navigateur à l'agent `seo-visual`. Ce tri n'a pas été rejoué.
 - Une ligne source porte parfois plusieurs contrôles : K2 compte 23 contrôles sur 11 lignes. Les rangs comptent les contrôles, pas les lignes.
 - La licence d'origine des skills de contributeurs n'est pas établie. L'étude en compte 8 et en nomme 5 ; le dépôt ne porte qu'un `LICENSE` MIT, et `CONTRIBUTING.md` ne dit rien. Les en-têtes de ces skills déclarent `license: MIT` : c'est la déclaration du dépôt, pas celle de chaque auteur d'origine.
-- Le gain réel de ces contrôles sur un audit de la forge ne se mesure que par un essai sur une mission existante.
+- Le gain réel de ces contrôles sur un audit de la forge ne se mesure que par un essai sur une mission existante. La mesure du 2026-12-14 porte sur un seul site, celui du porteur (section « Mesure du bruit de la vague 1 »).
 - 2 gestes datés de Google ont été rejoués par l'étude le 14/12/2026 : la limite de 2 Mo (K11-01, K11-09) et le retrait des résultats FAQ (K8-03). Les autres faits datés de ce catalogue sont rapportés par l'amont et non rejoués : le retrait de HowTo (K8-01, K8-02), la liste des types de balisage retirés (K8-12) et le détournement du bouton Retour (K11-02).
 
 ## Attribution et licence
