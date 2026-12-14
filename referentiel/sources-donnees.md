@@ -8,6 +8,8 @@
 
 **Version 1.1.3 — 2026-12-06.** TF-2749 : la restriction de l'API Indexing de Google s'écrit sous « Ce que le runtime possède réellement ». Aucune ligne de matrice ni aucun compte ne change.
 
+**Version 1.1.5 — 2026-12-14.** TF-3204 : le navigateur headless n'est plus « absent sans exception ». Il est absent par défaut, et `scripts/crawler.py --rendu-js` le charge quand Playwright est installé (TF-0105) ; la collecte le déclare (`rendu_javascript`).
+
 **Version 1.1.4 — 2026-12-14.** TF-3193 : la ligne « Generative AI performance » (nœuds 58 et 70) porte les clics et le CTR du rapport (depuis le 2026-12-01) et le paramètre `scope=generativeAi` de l'API Search Analytics (depuis le 2026-12-09), établis par la revue du 2026-12-14 de `gestes-google-verifies.md`. Le statut « à demander », les nœuds et les comptes ne changent pas.
 
 À charger en **R0**, pour déclarer honnêtement ce qui sera mesurable avant d'analyser.
@@ -33,7 +35,9 @@ Ce tableau dit ce que la session peut faire d'elle-même, et la limite dure de c
 | Connecteur Google Drive | lecture d'exports déposés par le client | l'export reste un fichier, pas une API |
 | Connecteur Google en lecture (voie « connecteur ») | Search Console et Google Analytics 4, lus par API avec le compte du client | **ouvert seulement quand le client donne son accès**, en portées de lecture ; sans accès, la voie est fermée. Chaque mesure est datée → `[T1 observé]` |
 
-**Absents, sans exception** : index de backlinks (Ahrefs / Semrush / Majestic), source de volume de recherche, logs serveur, navigateur headless.
+**Absents, sans exception** : index de backlinks (Ahrefs / Semrush / Majestic), source de volume de recherche, logs serveur.
+
+**Absent par défaut** : navigateur headless. `scripts/crawler.py --rendu-js` le charge quand Playwright est installé, pour les sites dont le contenu n'existe qu'après le JavaScript (TF-0105) ; sans Playwright, l'option refuse de tourner et le dit. La collecte déclare `rendu_javascript`, et une page lue sans rendu ne conclut pas à l'absence d'un contenu injecté.
 
 **Google Search Console et Google Analytics 4 ne sont plus « absents sans exception »** : le runtime les lit par la voie connecteur, quand le client ouvre son accès. Sans cet accès, la voie est fermée et seul l'export les apporte ; sans export non plus, ils sont absents et les nœuds qui en dépendent restent non mesurables. Ce que la voie exige : section suivante.
 

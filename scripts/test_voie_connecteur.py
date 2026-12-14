@@ -79,8 +79,9 @@ verifier(ecarts == [], f"VERTE : le referentiel reel passe ({resume})")
 # La phrase d'avant, remise telle quelle : c'est elle que le controle existe pour refuser.
 ancienne = ("**Absents, sans exception** : Google Search Console, Google Analytics, index de backlinks "
             "(Ahrefs / Semrush / Majestic), source de volume de recherche, logs serveur, navigateur headless.")
+# TF-3204 (14/12/2026) : le navigateur headless a quitte cette liste pour « Absent par defaut ».
 phrase_nouvelle = ("**Absents, sans exception** : index de backlinks (Ahrefs / Semrush / Majestic), "
-                   "source de volume de recherche, logs serveur, navigateur headless.")
+                   "source de volume de recherche, logs serveur.")
 verifier(phrase_nouvelle in REEL, "(controle de la fixture) la phrase remplacee est bien celle du referentiel")
 rouge = REEL.replace(phrase_nouvelle, ancienne)
 ecarts = texte_sources(rouge)
