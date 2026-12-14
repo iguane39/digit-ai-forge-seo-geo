@@ -53,6 +53,7 @@ inscrit dans `.forge-seo.json` de l'étude.
 | `referentiel/gestes-google-verifies.md` | gestes Google datés et sourcés (filtre regex GSC, rapport IA générative, avis sur llms.txt, Trends par catégorie, badge) — nœuds 17, 19, 27, 51, 55, 58, 59, 70 (TF-1901) |
 | `referentiel/cloudflare.json` | si le site passe par Cloudflare : réglages datés et sourcés qui changent ce que voit un moteur ou un robot d'IA (politiques des robots, robots.txt géré, AI Crawl Control, Logpush), et syntaxe de chaque véhicule de redirection — nœuds 14, 27, 28, 30, 31, 32, 36, 45, 59 (TF-1997) ; contrôle : `scripts/oracle_redirections.py` |
 | `referentiel/fiche-entreprise-chatgpt.md` | fiche d'entreprise dans ChatGPT (« Businesses in ChatGPT », bêta du 10/11/2026, mise à jour du 19/11/2026) : faits datés et sourcés, éligibilité par modèle de produit, gestes humain / session ; geste facultatif d'après mise en production, ouvert par mandat humain, jamais automatique ; sans nouveau nœud — nœuds 54, 55, 58, 59, 60 ; revue au 21/12/2026 (action A-2 du 30/11/2026) |
+| `referentiel/controles-claude-seo.md` | catalogue de 305 contrôles de Claude SEO (licence MIT, commit `ab9fe9f`) à outiller dans `scripts/crawler.py` : ne se charge dans aucun audit, ne fait pas partie de la grille et n'en change pas l'empreinte — nœuds 2, 4, 14, 20, 21, 26-28, 31-37, 39, 43, 50, 51, 55, 57-61, 63, 64, 68 (TF-3192, version 1.0.0 du 2026-12-14) |
 | `referentiel/cadrage.template.md` | si aucun cadrage n'est fourni |
 | `referentiel/snapshot.schema.json` | comprendre le contrat du snapshot |
 
