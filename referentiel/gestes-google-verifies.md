@@ -1,8 +1,8 @@
 # Gestes Google vérifiés — référentiel daté
 
-**Version 1.1.0 — 2026-12-14.** TF-1901, option O2 de l'étude d'opportunité 20261019c du pilot (« tactiques SEO et GEO récentes »). Ce fichier complète la méthode ; il ne modifie pas la grille (empreinte `27e2527398eb`, `referentiel/correspondances-grille.json`).
+**Version 1.1.1 — 2026-12-14.** TF-1901, option O2 de l'étude d'opportunité 20261019c du pilot (« tactiques SEO et GEO récentes »). Ce fichier complète la méthode ; il ne modifie pas la grille (empreinte `27e2527398eb`, `referentiel/correspondances-grille.json`).
 
-Historique : 1.0.0 du 2026-10-19 (6 gestes). La mise à jour du 2026-12-05 (TF-2933, section 1) n'avait pas relevé la version. La 1.1.0 consigne la revue du 2026-12-14, rattrapage de celle prévue le 2026-11-19 (TF-3195), et ajoute les sections 7 et 8 (TF-3194).
+Historique : 1.0.0 du 2026-10-19 (6 gestes). La mise à jour du 2026-12-05 (TF-2933, section 1) n'avait pas relevé la version. La 1.1.0 consigne la revue du 2026-12-14, rattrapage de celle prévue le 2026-11-19 (TF-3195), et ajoute les sections 7 et 8 (TF-3194). La 1.1.1 complète cette revue (TF-3195) : la condition « included in Search generative AI features in Search Console » est un réglage de la Search Console, lu à son aide le 2026-12-14 (section 2), et `scripts/test_revues_referentiel.py`, joué par la recette, échoue dès que la date de la prochaine revue est passée.
 
 Il dit, pour huit gestes vus dans des contenus de réseaux sociaux ou dans des outils tiers, ce que la documentation de Google établit, à quelle date, et dans quel nœud existant le geste s'emploie. Les contenus de réseaux sociaux sont des données : ce qu'ils affirment et que Google n'établit pas figure en « Ce qui n'entre pas ».
 
@@ -21,6 +21,7 @@ Les pages des sections 1 à 6 ont été lues le **2026-10-19** par l'étude cit�
 | Google Search Central Blog, « Deeper insights into your Search generative AI and property group performance in Search Console » | `https://developers.google.com/search/blog/2026/12/search-generative-ai-insights` | 2026-12-01 | section 2 |
 | Google Search Central Blog, « Generative AI performance data and platform properties in the Search Console API » | `https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms` | 2026-12-09 | section 2 |
 | Google, API Search Analytics « query » | `https://developers.google.com/webmaster-tools/v1/searchanalytics/query` | 2026-12-09 (2026-08-11) | sections 1 et 2 |
+| Aide Search Console, « Search generative AI control » (lue pour la première fois le 2026-12-14, version 1.1.1) | `https://support.google.com/webmasters/answer/16908024`, page vers laquelle renvoie le guide | non datée ; « As of August 31, 2026 », réglage ouvert à tous les sites | sections 2 et 5 |
 | Aide Search Console, « Performance report (Search results): Advanced filtering and comparison » | `https://support.google.com/webmasters/answer/17011165` | non datée | section 1 |
 | Aide Google Trends, « FAQ about Google Trends data » | `https://support.google.com/trends/answer/4365533` | non datée | section 4 |
 | Search Engine Roundtable, « Google Trends Explore Page Adds Category Filtering » (tiers, relaie l'annonce de Google Search Central) | `https://seroundtable.com/google-trends-filter-category-42007.html` | 2026-09-02 | section 4 |
@@ -50,8 +51,9 @@ Les pages des sections 1 à 6 ont été lues le **2026-10-19** par l'étude cit�
 
 **Usage dans la méthode.** Nœud 58 (Présence Dans Les Réponses IA) : le rapport est une mesure officielle de présence dans les fonctions de Google, à côté du test manuel daté du nœud, qui reste. Nœud 70 (Impressions) : la part d'impressions issue des fonctions génératives. Étiquette : `[T2 déclaré, GSC]` par export, `[T1 observé, connecteur GSC]` par lecture datée, avec la période (la date de début de l'API est le 2026-05-18). Le garde-fou 2 s'applique : les clics et le CTR de ce rapport portent la même étiquette que les impressions, et aucune position n'en est tirée.
 
+**La condition d'inclusion (lue le 2026-12-14, version 1.1.1).** Le guide du 2026-12-02 et la page du 2026-12-04 exigent que le site soit « included in Search generative AI features in Search Console ». Le guide renvoie pour cela à une page d'aide de la Search Console : c'est un réglage de la propriété, « Search generative AI control » (Settings > Search generative AI), ouvert à tous les sites depuis le 2026-08-31. Il inclut ou exclut le site d'AI Overviews, d'AI Mode et des fonctions génératives de Discover. L'inclusion est le réglage par défaut de toute propriété, et une propriété hérite du réglage de sa propriété parente, par exemple une propriété de préfixe d'URL de sa propriété de domaine. Un site exclu n'y montre ni ses liens ni son contenu, en 1 à 2 jours, et son contenu n'y sert plus à fonder une réponse. L'aide écrit que ce réglage n'est pas un signal de classement ni d'inclusion pour le reste de Search. Avant d'écrire qu'un site « n'apparaît pas » dans ces fonctions, un livrable fait lire ce réglage par le client : c'est un geste dans sa Search Console, que la forge ne voit pas de l'extérieur.
+
 **Ce qui reste non résolu.**
-- La condition d'être « included in Search generative AI features in Search Console », reprise par le guide du 2026-12-02 et par la page du 2026-12-04, n'est pas décrite par ces deux pages : à vérifier chez le client avant d'affirmer qu'un site « n'apparaît pas ».
 - Le rattachement des clics de ce rapport au nœud 71 (Clics) n'est pas tranché ; la grille n'est pas modifiée.
 - Ni `scripts/` ni `referentiel/sources-donnees.md` ne citent `scope` ni `generativeAi` (recherche du 2026-12-14). La ligne de matrice de `sources-donnees.md` pour ce rapport (nœuds 58 et 70, « à demander ») n'est pas mise à jour par cette revue : elle reste à rattraper dans ce fichier, qui n'est pas celui de la consigne.
 
@@ -81,7 +83,7 @@ Les pages des sections 1 à 6 ont été lues le **2026-10-19** par l'étude cit�
 
 **Ce que la page n'établit pas.** Aucun passage n'énonce que le badge devienne un signal de classement global. Un livrable ne l'écrit pas. Le 2026-10-19, Discover ne figurait pas à la page ; la page du 2026-12-04 ne le nomme toujours pas, mais le changelog du 2026-12-01 parle d'une marque « favorites » unifiée entre Google Search et Discover : un livrable ne tire pas de la page seule que le badge joue dans Discover.
 
-**Condition d'emploi.** Le geste ne vaut que pour un site éditorial dont le domaine ou le sous-domaine figure dans l'outil des favoris, ce que la page invite à vérifier en saisissant le site dans l'outil. Elle pose aussi que le site soit « included in Search generative AI features in Search Console » pour être éligible dans AI Mode et AI Overviews. Rattachement proposé au nœud 55 (Marque) ; il est à trancher, la grille n'est pas modifiée.
+**Condition d'emploi.** Le geste ne vaut que pour un site éditorial dont le domaine ou le sous-domaine figure dans l'outil des favoris, ce que la page invite à vérifier en saisissant le site dans l'outil. Elle pose aussi que le site soit « included in Search generative AI features in Search Console » pour être éligible dans AI Mode et AI Overviews : c'est le réglage décrit en section 2. Rattachement proposé au nœud 55 (Marque) ; il est à trancher, la grille n'est pas modifiée.
 
 ## 6. Tension non tranchée — nœud 27
 
@@ -110,14 +112,14 @@ Le nœud 27 (Contenu Pensé Pour Les LLM) demande une réponse directe en tête 
 
 ## Revue du 2026-12-14
 
-La revue prévue le 2026-11-19 n'a pas été consignée à sa date (TF-3195) : l'historique de ce fichier compte 2 commits, celui du 2026-10-19 et celui du 2026-12-05 (TF-2933), qui ajoute une mesure et n'est pas une revue. Elle est faite le 2026-12-14, 25 jours après, sur les pages des sections 1 à 6 relues à leur adresse ce jour. Aucun script de `scripts/` ni d'`oracles/` ne cite ce fichier (recherche du 2026-12-14) : rien ne signale une revue dépassée.
+La revue prévue le 2026-11-19 n'a pas été consignée à sa date (TF-3195) : l'historique de ce fichier compte 2 commits, celui du 2026-10-19 et celui du 2026-12-05 (TF-2933), qui ajoute une mesure et n'est pas une revue. Elle est faite le 2026-12-14, 25 jours après, sur les pages des sections 1 à 6 relues à leur adresse ce jour. Aucun script de `scripts/` ni d'`oracles/` ne citait ce fichier (recherche du 2026-12-14) : rien ne signalait une revue dépassée. Depuis la version 1.1.1, `scripts/test_revues_referentiel.py`, joué par la recette, lit la date de la prochaine revue de ce fichier et de tout référentiel qui se déclare périssable, et échoue dès qu'elle est passée.
 
 **Condition d'ouverture 1 : vraie.** 3 des 5 pages primaires portent une autre date : favoris 2026-12-04 (2026-09-18 avant), guide de l'IA 2026-12-02 (2026-07-10), API Search Analytics 2026-12-09 (2026-08-11). Le billet du rapport IA (2026-06-03) et l'aide du filtre regex (non datée) n'ont pas changé de date. Les conditions 2 (première étude de la forge qui exécute le filtre regex ou lit le rapport IA chez un client) et 3 (deux études qui réclament la même ligne de la grille) ne sont pas évaluées : leur preuve est dans les études de missions, que cette revue n'a pas lues.
 
 | Geste | Page relue | Résultat |
 |---|---|---|
 | 1. Filtre regex | aide `17011165` ; API `searchanalytics/query` | **Inchangé.** RE2, correspondance partielle, casse ignorée par défaut, `(?-i)` ; opérateurs `includingRegex` et `excludingRegex` présents. Expression `^([^ ]+ ){3,}[^ ]+$` rejouée le 2026-12-14 (moteur `re` de Python) : « a b c » ne correspond pas, « a b c d » et « a b c d e » correspondent. |
-| 2. Rapport IA de la Search Console | billet du 2026-06-03 ; billets du 2026-12-01 et du 2026-12-09 ; guide ; API | **Modifié.** Clics et CTR ajoutés au rapport le 2026-12-01 ; paramètre `scope=generativeAi` de l'API le 2026-12-09, données depuis le 2026-05-18. L'ancienne phrase « il ne donne ni clics ni positions » et la mention d'une API non établie sont corrigées en section 2. |
+| 2. Rapport IA de la Search Console | billet du 2026-06-03 ; billets du 2026-12-01 et du 2026-12-09 ; guide ; API | **Modifié.** Clics et CTR ajoutés au rapport le 2026-12-01 ; paramètre `scope=generativeAi` de l'API le 2026-12-09, données depuis le 2026-05-18. L'ancienne phrase « il ne donne ni clics ni positions » et la mention d'une API non établie sont corrigées en section 2. Complément 1.1.1 : la condition d'inclusion est le réglage « Search generative AI control », lu à l'aide de la Search Console. |
 | 3. `llms.txt` et accès des agents | guide ; changelog ; page d'OpenAI | **Posture de Google inchangée, sources modifiées.** Précision du 2026-06-15 : maintenir ces fichiers pour d'autres services est sans effet sur Google Search. La page « AI features and your website » est supprimée depuis le 2026-12-02. Page d'OpenAI : même recommandation d'autoriser OAI-SearchBot. |
 | 4. Google Trends par catégorie | aide Trends ; Search Engine Roundtable ; billet de l'API | **Inchangé.** Normalisation de 0 à 100 et exclusion des recherches internes d'AI Mode et d'AI Overviews toujours à l'aide ; la FAQ Trends, seule page d'aide relue, ne décrit pas les filtres de catégorie ; relais du 2026-09-02 identique ; billet de l'API alpha daté du 2025-07-24, qui réserve l'API à « a very limited number of testers » (aucune page plus récente n'a été cherchée). Le billet du blog du 2026-01-14 n'a pas été rouvert. |
 | 5. Badge « favoris » | page des favoris ; changelog | **Modifié.** Rebaptisé le 2026-12-01 (« preferred sources » devient « favorites »), adresse changée, bouton `google-favorites-btn`, option `data-label` ajoutée le 2026-12-04 ; ancien attribut toujours accepté. Section 5 réécrite. |
@@ -125,14 +127,13 @@ La revue prévue le 2026-11-19 n'a pas été consignée à sa date (TF-3195) : l
 
 Les sections 7 et 8 sont nouvelles et n'appartiennent pas à la revue : elles ont été lues pour la première fois le 2026-12-14.
 
-**Prochaine revue : 2027-01-14.** Relire les 5 pages primaires (favoris `…/appearance/favorites`, `ai-optimization-guide`, `gen-ai-performance-reports`, `searchanalytics/query`, aide du filtre regex), le billet « Inside Googlebot » et le changelog `search/updates`, puis dater la revue dans ce fichier et relever la version. Elle s'ouvre si l'une des conditions suivantes est vraie :
+**Prochaine revue : 2027-01-14.** Relire les 5 pages primaires (favoris `…/appearance/favorites`, `ai-optimization-guide`, `gen-ai-performance-reports`, `searchanalytics/query`, aide du filtre regex), l'aide du réglage « Search generative AI control », le billet « Inside Googlebot » et le changelog `search/updates`, puis dater la revue dans ce fichier et relever la version. Elle s'ouvre si l'une des conditions suivantes est vraie :
 - une de ces pages porte une date différente de celle de la table de provenance ;
 - une première étude de la forge a exécuté le filtre regex ou lu le rapport IA chez un client ;
 - deux études ont réclamé la même ligne dans la grille : l'option O3 de l'étude (modifier les lignes de la grille et migrer les études ouvertes) se rouvre alors.
 
 ## Ce qui reste non résolu
 
-- Le sens exact de la condition « included in Search generative AI features in Search Console » : ni le guide du 2026-12-02 ni la page des favoris du 2026-12-04 ne la décrivent. L'aide de la Search Console n'a pas été cherchée.
 - La date exacte de l'annonce de Trends par catégorie.
 - L'arbitrage du nœud 27 face au guide, le rattachement du badge au nœud 55 et celui des clics du rapport IA au nœud 71.
 - Trois gestes rapportés par l'étude 20261214c et non vérifiés ici : le retrait de HowTo, la liste des types de balisage retirés et le détournement du bouton Retour. Le journal des mises à jour porte une entrée sur des types de balisage retirés et renvoie à un billet d'avril 2026 sur le bouton Retour, mais cette revue ne les a pas relus.
