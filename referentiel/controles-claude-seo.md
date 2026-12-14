@@ -1,5 +1,7 @@
 # Contrôles de Claude SEO à outiller — catalogue daté
 
+**Version 1.1.0 — 2026-12-14.** TF-3193, vague 1 de l'outillage : 18 identifiants des grappes K2, K3, K4, K6 et K8 sont joués par `scripts/crawler.py`, en avertissement seulement (section « Vague 1 de l'outillage »). Les 305 contrôles et les identifiants restent ceux de la version 1.0.0 ; la grille et son empreinte `7ebe97e92dea` ne bougent pas.
+
 **Version 1.0.0 — 2026-12-14.** TF-3192, option O3 de l'étude d'opportunité 20261214c du pilot (« Claude SEO pour la Factory »). Le porteur l'a retenue par la réponse « A1 » à l'action A-1 du tri des favoris TikTok du 14/12/2026. Source : Claude SEO (`AgriciDaniel/claude-seo`, licence MIT), commit `ab9fe9f15fc835683e1b22cb78ffa6547cfe6bf6` du 13/12/2026 à 14:50 UTC, cité `ab9fe9f` ci-dessous. Ce fichier complète la méthode ; il ne modifie pas la grille (empreinte `7ebe97e92dea`, relevée le 2026-12-14 par `scripts/grille.py`). Revue au 2027-01-31, date du plan de revue de l'étude.
 
 ## Nature du fichier
@@ -86,12 +88,12 @@ Nœuds proposés par l'étude : 31 et 50. Forme : Contrôle.
 | Id | Contrôle | Nœud | Preuve | Source |
 |---|---|---|---|---|
 | `K2-01` | Vérifier la présence de la balise viewport et d'un CSS adaptatif. | aucun nœud (rédacteur) | `[T1 observé]` | `seo-technical 149` |
-| `K2-02` | Repérer un title absent, trop long ou trop court. | 50 | `[T1 observé]` | `seo-page 43` |
+| `K2-02` | Repérer un title absent, trop long ou trop court. Outillé : vague 1, avertissement. | 50 | `[T1 observé]` | `seo-page 43` |
 | `K2-03` | Repérer une meta description absente ou trop longue. | 50 | `[T1 observé]` | `seo-page 43` |
 | `K2-04` | Repérer des balises title ou meta en double sur une même page. | 50 | `[T1 observé]` | `seo-page 43` |
-| `K2-05` | Repérer une balise og:url qui diffère de la canonical. | 31 | `[T1 observé]` | `seo-page 45` |
+| `K2-05` | Repérer une balise og:url qui diffère de la canonical. Outillé : vague 1, avertissement. | 31 | `[T1 observé]` | `seo-page 45` |
 | `K2-06` | Repérer un noindex envoyé par l'en-tête HTTP. | 31 | `[T1 observé]` | `seo-page 45` |
-| `K2-07` | Repérer un nofollow posé dans la balise robots. | 31 | `[T1 observé]` | `seo-page 45` |
+| `K2-07` | Repérer un nofollow posé dans la balise robots. Outillé : vague 1, avertissement. | 31 | `[T1 observé]` | `seo-page 45` |
 | `K2-08` | Repérer une redirection par meta refresh. | 31 | `[T1 observé]` | `seo-page 45` |
 | `K2-09` | Repérer l'absence de doctype. | aucun nœud (rédacteur) | `[T1 observé]` | `seo-page 46` |
 | `K2-10` | Repérer l'absence de déclaration charset. | aucun nœud (rédacteur) | `[T1 observé]` | `seo-page 46` |
@@ -101,7 +103,7 @@ Nœuds proposés par l'étude : 31 et 50. Forme : Contrôle.
 | `K2-14` | Repérer l'usage de cadres (frames). | aucun nœud (rédacteur) | `[T1 observé]` | `seo-page 46` |
 | `K2-15` | Repérer des balises HTML obsolètes. | aucun nœud (rédacteur) | `[T1 observé]` | `seo-page 46` |
 | `K2-16` | Repérer du texte de remplissage laissé en place. | aucun nœud (rédacteur) | `[T1 observé]` | `seo-page 46` |
-| `K2-17` | Repérer l'absence de balise og:image. | aucun nœud (rédacteur) | `[T1 observé]` | `seo-page 51` |
+| `K2-17` | Repérer l'absence de balise og:image. Outillé : vague 1, avertissement. | aucun nœud (rédacteur) | `[T1 observé]` | `seo-page 51` |
 | `K2-18` | Vérifier que la meta description n'est pas une paraphrase du title. | 50 | `[T1 observé]` | `seo-page 85` |
 | `K2-19` | Relever les balises Twitter Card. | aucun nœud (rédacteur) | `[T1 observé]` | `seo-page 109` |
 | `K2-20` | Vérifier un title de 50 à 60 caractères et une meta description de 130 à 150 caractères. | 50 | `[T1 observé]` | `seo-content-brief 134` |
@@ -116,7 +118,7 @@ Nœuds proposés par l'étude : 27 et 28. Forme : Contrôle.
 | Id | Contrôle | Nœud | Preuve | Source |
 |---|---|---|---|---|
 | `K3-01` | Vérifier la pagination : liens a href explorables, canonical auto-référente sur chaque page, pas de rel=next ni rel=prev. | 28 | `[T1 observé]` | `seo-technical 110` |
-| `K3-02` | Repérer l'absence de H1. | 27 | `[T1 observé]` | `seo-page 44` |
+| `K3-02` | Repérer l'absence de H1. Outillé : vague 1, avertissement. | 27 | `[T1 observé]` | `seo-page 44` |
 | `K3-03` | Repérer plusieurs H1 sur une même page. | 27 | `[T1 observé]` | `seo-page 44` |
 | `K3-04` | Repérer un saut de niveau de titre dans le contenu principal. | 27 | `[T1 observé]` | `seo-page 44` |
 | `K3-05` | Vérifier que la hiérarchie des titres est logique : H1, puis H2, puis H3. | 27 | `[T1 observé]` | `seo-content 95` |
@@ -129,14 +131,14 @@ Nœuds proposés par l'étude : 28. Forme : Contrôle.
 | Id | Contrôle | Nœud | Preuve | Source |
 |---|---|---|---|---|
 | `K4-01` | Vérifier que les URL sont propres, descriptives, à tirets et sans paramètres de contenu. | 28 | `[T1 observé]` | `seo-technical 142` |
-| `K4-02` | Signaler les URL de plus de 100 caractères. | 28 | `[T1 observé]` | `seo-technical 145` |
+| `K4-02` | Signaler les URL de plus de 100 caractères. Outillé : vague 1, avertissement. | 28 | `[T1 observé]` | `seo-technical 145` |
 | `K4-03` | Vérifier que la barre oblique finale est employée de façon cohérente. | 28 | `[T1 observé]` | `seo-technical 146` |
-| `K4-04` | Signaler une URL trop longue. | 28 | `[T1 observé]` | `seo-page 49` |
-| `K4-05` | Signaler une URL qui porte des paramètres. | 28 | `[T1 observé]` | `seo-page 49` |
-| `K4-06` | Signaler une URL qui contient des majuscules. | 28 | `[T1 observé]` | `seo-page 49` |
-| `K4-07` | Signaler une URL qui contient des tirets bas. | 28 | `[T1 observé]` | `seo-page 49` |
-| `K4-08` | Signaler une URL non ASCII. | 28 | `[T1 observé]` | `seo-page 49` |
-| `K4-09` | Signaler une URL qui contient une double barre oblique. | 28 | `[T1 observé]` | `seo-page 49` |
+| `K4-04` | Signaler une URL trop longue. Outillé : vague 1, avertissement, avec K4-02 (même condition). | 28 | `[T1 observé]` | `seo-page 49` |
+| `K4-05` | Signaler une URL qui porte des paramètres. Outillé : vague 1, avertissement. | 28 | `[T1 observé]` | `seo-page 49` |
+| `K4-06` | Signaler une URL qui contient des majuscules. Outillé : vague 1, avertissement. | 28 | `[T1 observé]` | `seo-page 49` |
+| `K4-07` | Signaler une URL qui contient des tirets bas. Outillé : vague 1, avertissement. | 28 | `[T1 observé]` | `seo-page 49` |
+| `K4-08` | Signaler une URL non ASCII. Outillé : vague 1, avertissement. | 28 | `[T1 observé]` | `seo-page 49` |
+| `K4-09` | Signaler une URL qui contient une double barre oblique. Outillé : vague 1, avertissement. | 28 | `[T1 observé]` | `seo-page 49` |
 | `K4-10` | Vérifier, sur des pages produites à l'échelle, des URL en minuscules à tirets, sans doublon, de moins de 100 caractères et sans paramètres. | 28 | `[T1 observé]` | `seo-programmatic 56` |
 
 ### K5 — Images : alt, poids, format réel, dimensions, chargement différé, doublons (28)
@@ -182,9 +184,9 @@ Nœuds proposés par l'étude : 14. Forme : Contrôle.
 |---|---|---|---|---|
 | `K6-01` | Repérer les liens sans texte. | 14 | `[T1 observé]` | `seo-page 48` |
 | `K6-02` | Repérer les textes d'ancre génériques. | 14 | `[T1 observé]` | `seo-page 48` |
-| `K6-03` | Repérer les liens qui pointent vers des URL en http. | 14 | `[T1 observé]` | `seo-page 48` |
+| `K6-03` | Repérer les liens qui pointent vers des URL en http. Outillé : vague 1, avertissement. | 14 | `[T1 observé]` | `seo-page 48` |
 | `K6-04` | Vérifier des liens externes vers des sources d'autorité, en nombre raisonnable. | 14 | `[T1 observé]` | `seo-page 96` |
-| `K6-05` | Vérifier 3 à 5 liens internes pour 1 000 mots. | 14 | `[T1 observé]` | `seo-content 107` |
+| `K6-05` | Vérifier 3 à 5 liens internes pour 1 000 mots. Outillé : vague 1, avertissement. | 14 | `[T1 observé]` | `seo-content 107` |
 | `K6-06` | Vérifier que les ancres sont descriptives. | 14 | `[T1 observé]` | `seo-content 108` |
 | `K6-07` | Vérifier que les sources faisant autorité sont citées par un lien externe. | 14 | `[T1 observé]` | `seo-content 113` |
 | `K6-08` | Vérifier que l'ancre porte le mot-clé cible et n'est jamais « cliquez ici ». | 14 | `[T1 observé]` | `seo-cluster 187` |
@@ -233,13 +235,13 @@ Nœuds proposés par l'étude : 33. Forme : Contrôle.
 | `K8-03` | Vérifier que le balisage FAQ n'est plus attendu en résultat enrichi : retrait pour tous les sites le 07/05/2026, selon l'amont. | 33 | `[T1 observé]` | `seo 161` |
 | `K8-04` | Détecter le balisage RDFa. | 33 | `[T1 observé]` | `seo-schema 28` |
 | `K8-05` | Repérer un balisage servi aux seuls robots de recherche vérifiés. | 33 | `[T1 observé]` | `seo-schema 30` |
-| `K8-06` | Repérer un @context manquant. | 33 | `[T1 observé]` | `seo-schema 53` |
+| `K8-06` | Repérer un @context manquant. Outillé : vague 1, avertissement. | 33 | `[T1 observé]` | `seo-schema 53` |
 | `K8-07` | Repérer un @type invalide. | 33 | `[T1 observé]` | `seo-schema 54` |
 | `K8-08` | Repérer des types de données erronés. | 33 | `[T1 observé]` | `seo-schema 55` |
 | `K8-09` | Repérer du texte de remplissage dans le balisage. | 33 | `[T1 observé]` | `seo-schema 56` |
-| `K8-10` | Repérer des URL relatives dans le balisage. | 33 | `[T1 observé]` | `seo-schema 57` |
-| `K8-11` | Repérer des formats de date invalides. | 33 | `[T1 observé]` | `seo-schema 58` |
-| `K8-12` | Repérer les types retirés : HowTo, SpecialAnnouncement, CourseInfo, EstimatedSalary, LearningVideo, ClaimReview, VehicleListing, Practice Problem. | 33 | `[T1 observé]` | `seo-schema 59` |
+| `K8-10` | Repérer des URL relatives dans le balisage. Outillé : vague 1, avertissement. | 33 | `[T1 observé]` | `seo-schema 57` |
+| `K8-11` | Repérer des formats de date invalides. Outillé : vague 1, avertissement. | 33 | `[T1 observé]` | `seo-schema 58` |
+| `K8-12` | Repérer les types retirés : HowTo, SpecialAnnouncement, CourseInfo, EstimatedSalary, LearningVideo, ClaimReview, VehicleListing, Practice Problem. Outillé : vague 1, avertissement. | 33 | `[T1 observé]` | `seo-schema 59` |
 | `K8-13` | Refuser un balisage d'avis falsifiés ou rémunérés sans mention. | 33 | `[T1 observé]` | `seo-schema 169` |
 | `K8-14` | Vérifier qu'aucun balisage d'avis n'est produit par le site sur lui-même. | 33 | `[T1 observé]` | `seo-maps 225` |
 
@@ -545,6 +547,81 @@ Nœuds proposés par l'étude : 36 (mesure Google seulement). Forme : Règle éc
 | `K25-01` | Vérifier la prise en charge d'IndexNow par Bing, Yandex et Naver. | 36 (mesure Google seulement) | `[T1 observé]` | `seo-technical 205` |
 | `K25-02` | Vérifier la clé IndexNow publiée sur le site. | 36 (mesure Google seulement) | `[T1 observé]` | `seo-bing 40` |
 
+## Vague 1 de l'outillage (TF-3193)
+
+Version 1.1.0, 2026-12-14. `scripts/crawler.py` joue 18 identifiants sur les 61 contrôles des grappes K2, K3, K4, K6 et K8, en avertissement seulement. Le code est dans `scripts/controles_claude_seo.py`, écrit à partir des énoncés du catalogue ; rien n'est copié de l'amont. Chaque contrôle a une fixture rouge et une fixture verte dans `scripts/test_controles_*.py`, que `scripts/recette.py` découvre.
+
+Un avertissement se range dans `pages[].avertissements` du fichier de crawl (identifiant, motif, détail), se compte dans `synthese.avertissements_par_controle` et se déclare à `collecte.controles_claude_seo`. Il ne change ni score, ni nœud, ni verdict, ni le champ `indexable`. `livrables.py` ne le projette pas dans le snapshot et aucun audit ne le lit : il n'est pas un constat au sens de « Nature du fichier ».
+
+Règle de tri. Un contrôle entre dans la vague quand les données que `crawler.py` extrait déjà suffisent à le juger de façon déterministe, sur une page lue en HTTP : title, premier H1, canonical, meta robots, balises `og:`, liens avec leur contexte, nombre de mots, blocs JSON-LD, URL visitée. Les autres attendent, pour l'un de ces motifs :
+
+- **non lu** : le crawler n'extrait pas la donnée du HTML (description, viewport, charset, lang, doctype, niveaux de titre, texte d'ancre, `rel` next et prev, balises Twitter, RDFa, comptage des H1) ;
+- **en-tête** : la donnée est un en-tête HTTP, que `recuperer()` ne rend pas ;
+- **contenu** : le contrôle demande un jugement de sens (mot-clé, marque, source d'autorité, ancre descriptive, avis falsifiés) ;
+- **vocabulaire** : il demande le vocabulaire de schema.org ou une liste de marqueurs que le catalogue ne porte pas ;
+- **hors page** : il porte sur ce que l'audit recommande, sur un ensemble de pages ou sur un second passage, pas sur un fait d'une page.
+
+### Les 18 outillés
+
+| Grappe | Identifiants | Total |
+|---|---|---|
+| K2 | K2-02, K2-05, K2-07, K2-17 | 4 |
+| K3 | K3-02 | 1 |
+| K4 | K4-02 avec K4-04, K4-05, K4-06, K4-07, K4-08, K4-09 | 7 |
+| K6 | K6-03, K6-05 | 2 |
+| K8 | K8-06, K8-10, K8-11, K8-12 | 4 |
+
+### Choix faits à l'outillage
+
+- Title : 30 à 60 caractères, caractères comptés après réduction des blancs (voir « Seuils de l'amont »).
+- K4-04 n'a pas de chiffre propre dans l'amont : elle suit K4-02 (100 caractères, URL entière), sur une seule ligne d'avertissement qui porte les deux identifiants.
+- K4-06 lit le chemin seul, sans l'hôte, sans la query et sans les chiffres hexadécimaux d'un encodage en pourcentage. K4-08 lit le chemin et la query, écrits tels quels ou encodés.
+- K2-07 lit le jeton `nofollow` ; `none` n'est pas interprété, l'énoncé ne le nomme pas.
+- K6-03 lit les href écrits `http://`. Un lien relatif hérite du schéma de la page : une page servie en http relève de K1.
+- K6-05 compte les liens contextuels du même hôte, hors ancres `#` et hors `mailto:` et `tel:`, rapportés aux mots que le crawler compte déjà (navigation comprise, title et H1 exclus). Une page sans mot n'est pas jugée.
+- K8-10 et K8-11 lisent des propriétés choisies par le rédacteur, faute de liste dans l'amont : URL (`url`, `image`, `logo`, `sameAs`, `contentUrl`, `embedUrl`, `thumbnailUrl`, `mainEntityOfPage`, `item`), dates (`datePublished`, `dateModified`, `dateCreated`, `datePosted`, `uploadDate`, `startDate`, `endDate`, `validFrom`, `validThrough`, `priceValidUntil`, `expires`). `@id` n'est pas lu : un identifiant peut être relatif.
+- K8-12 reprend les 8 types de l'amont, comparés sans casse ni blanc. FAQPage n'y figure pas.
+- Une page qui ne répond pas 200, ou sans corps HTML, n'est pas évaluée.
+
+### Ce qui n'est pas fait
+
+La mesure de bruit sur des missions existantes, que « Nature du fichier » exige avant qu'un contrôle devienne un constat, n'a pas été jouée : aucun site n'a été crawlé en vague 1, les preuves sont des fixtures locales. K6-05 est le contrôle le plus exposé : la plage de 3 à 5 pour 1 000 mots se déclenche sur beaucoup de pages courtes.
+
+### Hors de la vague : 43 contrôles et leur motif
+
+| Id | Motif |
+|---|---|
+| `K2-01`, `K2-13` | non lu : balise viewport |
+| `K2-03`, `K2-20`, `K2-22` | non lu : meta description (K2-22 demande en plus un jugement de contenu) |
+| `K2-04` | non lu : seul le premier title est gardé, les balises en double ne sont pas comptées |
+| `K2-06` | en-tête : `X-Robots-Tag` |
+| `K2-08` | non lu : meta refresh |
+| `K2-09` | non lu : doctype |
+| `K2-10`, `K2-11` | non lu : charset (K2-11 demande aussi l'en-tête `Content-Type`) |
+| `K2-12` | non lu : attribut lang |
+| `K2-14`, `K2-15` | non lu : cadres et balises obsolètes |
+| `K2-16` | contenu : texte de remplissage, liste de marqueurs absente du catalogue |
+| `K2-18` | non lu : meta description ; contenu : paraphrase |
+| `K2-19` | non lu : le crawler ne garde que les balises `og:` |
+| `K2-21` | non lu : meta description ; hors page : ensemble des pages |
+| `K2-23` | contenu : mot-clé et marque ; la longueur est dans K2-02, l'unicité dans `titles_dupliques` |
+| `K3-01` | non lu : `rel` next et prev ; contenu : reconnaître une page paginée |
+| `K3-03`, `K3-04`, `K3-05` | non lu : le crawler garde le premier H1 et aucun niveau de titre |
+| `K3-06` | contenu : table des matières d'un contenu long |
+| `K4-01` | contenu : URL « descriptives » |
+| `K4-03` | non lu : `normaliser()` retire la barre finale avant la visite, l'href brut n'est pas gardé |
+| `K4-10` | hors page : pages produites à l'échelle, périmètre que le crawler ne connaît pas |
+| `K6-01`, `K6-02`, `K6-06`, `K6-08` | non lu : texte d'ancre (K6-06 et K6-08 demandent aussi un jugement de contenu) |
+| `K6-04`, `K6-07` | contenu : source faisant autorité |
+| `K8-01`, `K8-02`, `K8-03` | hors page : portent sur ce que l'audit recommande ; le HowTo présent sur une page est détecté par K8-12 |
+| `K8-04` | non lu : attributs RDFa |
+| `K8-05` | hors page : second passage sous un agent de robot vérifié |
+| `K8-07`, `K8-08` | vocabulaire : types et formats de schema.org |
+| `K8-09` | vocabulaire : liste de marqueurs de remplissage absente du catalogue |
+| `K8-13`, `K8-14` | contenu : avis falsifiés ; distinguer le site de ce qu'il vend |
+
+Une extension de la lecture du HTML (description, viewport, charset, lang, doctype, `meta refresh`, cadres et balises obsolètes, balises Twitter, niveaux de titre, texte d'ancre, barre finale brute) et du retour d'en-têtes de `recuperer()` rendrait jugeables 19 de ces contrôles : K2-01, K2-03, K2-04, K2-06, K2-08 à K2-15, K2-19, K2-20, K3-03 à K3-05, K4-03 et K6-01. Ce compte est un jugement du rédacteur de la vague, non rejoué. Une seconde vague le déciderait.
+
 ## Seuils de l'amont
 
 Les seuils du catalogue sont ceux de l'amont. 4 cas méritent d'être lus avant d'outiller.
@@ -553,7 +630,7 @@ Les seuils du catalogue sont ceux de l'amont. 4 cas méritent d'être lus avant 
 |---|---|---|---|
 | Chaînes de redirection | 1 saut au plus (`seo-technical 144`) | aucune chaîne de plus de 2 sauts (grille, nœud 28, ligne 162) | la grille garde le sien |
 | Pages de zone | plus de 60 % de contenu unique (`seo-local 143`, `seo/references/quality-gates 9`, K21-01) ; `seo-local 143` précise lui-même « no Google-confirmed threshold » | au moins 40 % (grille, nœud 64) | la grille garde le sien |
-| Longueur du title | trois plages : 50 à 60 caractères (K2-20), 30 à 60 (K2-23), 65 au plus (K22-02) | aucune | un seuil à choisir à l'outillage, avec sa source datée |
+| Longueur du title | trois plages : 50 à 60 caractères (K2-20), 30 à 60 (K2-23), 65 au plus (K22-02) | aucune | choisi à l'outillage le 2026-12-14 : 30 à 60 caractères (K2-23, `seo/references/quality-gates 73`, amont au commit `ab9fe9f`), qui contient la plage de K2-20 ; `[T3 tiers]`, joué par K2-02 en avertissement |
 | Core Web Vitals | 2,5 s, 200 ms et 0,1 écrits en dur | seuils « à vérifier au run » (grille, nœud 32) | écarté, voir XC-03 |
 
 Aucun des deux premiers seuils n'est sourcé par Google dans le dépôt lu. Un seuil d'un contrôle outillé reste `[T3 tiers]` tant qu'une page de Google datée ne le confirme pas (garde-fou 4 de `methode.md`).
