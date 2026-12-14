@@ -44,6 +44,7 @@ TITLE_MAX = 60
 # avertissement ne cree ni ne modifie aucun noeud). None = « aucun noeud (redacteur) ».
 NOEUDS = {
     "K2-02": 50, "K2-05": 31, "K2-07": 31, "K2-17": None,
+    "K3-02": 27,
 }
 # Controles qui suivent exactement la condition d'un autre : un seul avertissement, qui
 # porte les deux identifiants (`controle` + `couvre`) plutot que deux lignes jumelles.
@@ -138,12 +139,22 @@ def k2_17(c: Contexte) -> list[dict]:
     return []
 
 
+# --- K3 : titres, structure ---------------------------------------------------------------
+
+def k3_02(c: Contexte) -> list[dict]:
+    """K3-02 : aucun H1 (le crawler lit le premier H1 ; un H1 sans texte compte comme absent)."""
+    if not c.h1:
+        return [_av("K3-02", "h1_absent", "aucun H1, ou H1 sans texte")]
+    return []
+
+
 # --- Registre et point d'entree ------------------------------------------------------------
 
 CONTROLES = (k2_02,
              k2_05,
              k2_07,
-             k2_17)
+             k2_17,
+             k3_02)
 
 
 def identifiants() -> list[str]:
